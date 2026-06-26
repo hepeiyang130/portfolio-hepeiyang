@@ -1,0 +1,397 @@
+---
+/**
+ * 项目卡片组件
+ */
+
+interface Props {
+  title: string;
+  description: string;
+  techStack: string[];
+  screenshot: string;
+  liveUrl?: string;
+  sourceUrl?: string;
+  previewMode?: 'link' | 'qr';
+  qrImage?: string;
+  liveLabel?: string;
+  sourceLabel?: string;
+}
+
+const {
+  title,
+  description,
+  techStack,
+  screenshot,
+  liveUrl,
+  sourceUrl,
+  previewMode = 'link',
+  qrImage,
+  liveLabel = '在线预览',
+  sourceLabel = '查看源码'
+} = Astro.props;
+
+const previewText = previewMode === 'qr'
+  ? (liveLabel === 'Live Demo' ? 'Scan QR' : '扫码观看')
+  : liveLabel;
+const qrModalId = `qr-modal-${Array.from(title).map(char => char.codePointAt(0)?.toString(36)).join('-')}`;
+const qrHelpText = liveLabel === 'Live Demo' ? 'Use your phone to scan and view the mobile H5 experience.' : '使用手机扫描二维码，观看移动端 H5 交互效果。';
+const closeText = liveLabel === 'Live Demo' ? 'Close' : '关闭';
+---
+
+<article class="project-card card-hover group">
+
+  <!-- 截图 -->
+  <div class="project-card__media">
+    <img
+      src={screenshot}
+      alt={title}
+      class="project-card__image"
+      loading="lazy"
+    />
+    <div class="project-card__fallback" aria-hidden="true">
+      <span>{title}</span>
+    </div>
+  </div>
+
+  <!-- 内容区 -->
+  <div class="project-card__body">
+    <h3 class="project-card__title">{title}</h3>
+    <p class="project-card__description">{description}</p>
+
+    <!-- 技术栈标签 -->
+    <div class="project-card__stack">
+      {techStack.map(tech => (
+        <span class="text-xs px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-600 font-medium">
+          {tech}
+        </span>
+      ))}
+    </div>
+
+    <!-- 按钮组 -->
+    <div class="project-card__actions">
+      {liveUrl && (
+        <a href={liveUrl} target="_blank" rel="noopener noreferrer" class="btn-primary project-card__button">
+          {previewText}
+        </a>
+      )}
+      {!liveUrl && (
+        <>
+          {previewMode === 'qr' && qrImage && (
+            <button class="project-card__button btn-primary" type="button" data-qr-open={qrModalId}>
+              {previewText}
+            </button>
+          )}
+          {(!qrImage || previewMode !== 'qr') && (
+            <span class="project-card__placeholder" aria-disabled="true" title={previewMode === 'qr' ? '二维码扫码观看' : '待补充链接'}>
+              {previewText}
+            </span>
+          )}
+        </>
+      )}
+      {sourceUrl && (
+        <a href={sourceUrl} target="_blank" rel="noopener noreferrer" class="btn-outline project-card__button">
+          {sourceLabel}
+        </a>
+      )}
+      {!sourceUrl && (
+        <span class="project-card__placeholder" aria-disabled="true" title="待补充链接">
+          {sourceLabel}
+        </span>
+      )}
+    </div>
+  </div>
+</article>
+
+{previewMode === 'qr' && qrImage && (
+  <div class="qr-modal" id={qrModalId} aria-hidden="true">
+    <div class="qr-modal__backdrop" data-qr-close></div>
+    <div class="qr-modal__panel" role="dialog" aria-modal="true" aria-label={previewText}>
+      <button class="qr-modal__close" type="button" data-qr-close aria-label={closeText}>
+        ×
+      </button>
+      <p class="qr-modal__eyebrow">{previewText}</p>
+      <h4 class="qr-modal__title">{title}</h4>
+      <div class="qr-modal__image-wrap">
+        <img src={qrImage} alt={`${title} QR code`} class="qr-modal__image" loading="lazy" />
+      </div>
+      <p class="qr-modal__help">{qrHelpText}</p>
+    </div>
+  </div>
+)}
+
+<style>
+  .project-card {
+    position: relative;
+    display: flex;
+    height: 510px;
+    min-height: 510px;
+    max-height: 510px;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgb(243 244 246);
+    border-radius: 0.75rem;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  .project-card__media {
+    position: relative;
+    height: 150px;
+    flex: 0 0 150px;
+    overflow: hidden;
+    background: #f3f4f6;
+  }
+
+  .project-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .project-card:hover .project-card__image {
+    transform: scale(1.04);
+  }
+
+  .project-card__fallback {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      linear-gradient(135deg, rgba(17, 24, 39, 0.9), rgba(15, 118, 110, 0.82)),
+      radial-gradient(circle at 70% 24%, rgba(251, 191, 36, 0.28), transparent 28%);
+    padding: 1.5rem;
+    color: #fff;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .project-card__image {
+    position: relative;
+    z-index: 1;
+  }
+
+  .project-card__body {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.05rem 1.05rem 4.85rem;
+  }
+
+  .project-card__title {
+    display: -webkit-box;
+    height: 1.75rem;
+    margin-bottom: 0.65rem;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    color: #111827;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.75rem;
+  }
+
+  .project-card__description {
+    display: -webkit-box;
+    height: 4.25rem;
+    margin-bottom: 0.85rem;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    color: #6b7280;
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+  }
+
+  .project-card__stack {
+    display: flex;
+    height: 6rem;
+    margin-bottom: 0.85rem;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 0.5rem;
+    overflow: hidden;
+  }
+
+  .project-card__actions {
+    position: absolute;
+    right: 1.05rem;
+    bottom: 1.05rem;
+    left: 1.05rem;
+    display: grid;
+    margin-top: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    border-top: 1px solid #f3f4f6;
+    background: #fff;
+    padding-top: 0.8rem;
+  }
+
+  .project-card__button,
+  .project-card__placeholder {
+    min-height: 2.5rem;
+    justify-content: center;
+    white-space: nowrap;
+    font-size: 0.75rem;
+  }
+
+  .project-card__placeholder {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    background: #f9fafb;
+    color: #9ca3af;
+    font-weight: 500;
+  }
+
+  .qr-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+  }
+
+  .qr-modal.is-open {
+    display: flex;
+  }
+
+  .qr-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(10px);
+  }
+
+  .qr-modal__panel {
+    position: relative;
+    width: min(92vw, 360px);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.96);
+    padding: 1.25rem;
+    text-align: center;
+    box-shadow: 0 24px 80px rgba(15, 23, 42, 0.24);
+  }
+
+  .qr-modal__close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: inline-flex;
+    width: 2rem;
+    height: 2rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    color: #6b7280;
+    font-size: 1.25rem;
+    line-height: 1;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .qr-modal__close:hover {
+    background: #f3f4f6;
+    color: #111827;
+  }
+
+  .qr-modal__eyebrow {
+    color: #6366f1;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .qr-modal__title {
+    margin-top: 0.35rem;
+    color: #111827;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .qr-modal__image-wrap {
+    margin: 1rem auto;
+    width: 220px;
+    max-width: 100%;
+    border-radius: 0.75rem;
+    background: #fff;
+    padding: 0.75rem;
+    box-shadow: inset 0 0 0 1px #e5e7eb;
+  }
+
+  .qr-modal__image {
+    width: 100%;
+    height: auto;
+  }
+
+  .qr-modal__help {
+    color: #6b7280;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 767px) {
+    .project-card {
+      height: auto;
+      min-height: 0;
+      max-height: none;
+    }
+
+    .project-card__media {
+      height: auto;
+      flex-basis: auto;
+      aspect-ratio: 16 / 10;
+    }
+
+    .project-card__body {
+      padding: 1.05rem;
+    }
+
+    .project-card__actions {
+      position: static;
+      margin-top: auto;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLElement)) return;
+
+    const openButton = target.closest('[data-qr-open]');
+    if (openButton instanceof HTMLElement) {
+      const modalId = openButton.dataset.qrOpen;
+      const modal = modalId ? document.getElementById(modalId) : null;
+      modal?.classList.add('is-open');
+      modal?.setAttribute('aria-hidden', 'false');
+      return;
+    }
+
+    if (target.closest('[data-qr-close]')) {
+      const modal = target.closest('.qr-modal');
+      modal?.classList.remove('is-open');
+      modal?.setAttribute('aria-hidden', 'true');
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    document.querySelectorAll('.qr-modal.is-open').forEach((modal) => {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+    });
+  });
+
+  document.querySelectorAll<HTMLImageElement>('.project-card__image').forEach((image) => {
+    image.addEventListener('error', () => {
+      image.style.display = 'none';
+    }, { once: true });
+  });
+</script>

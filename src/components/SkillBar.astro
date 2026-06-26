@@ -1,0 +1,23 @@
+---
+/**
+ * 技能进度条组件
+ * GSAP 动画由 BaseLayout.astro 的全局脚本控制（监听 .skill-bar-fill 的 data-level）
+ */
+
+interface Props {
+  name: string;
+  level: number; // 0-100
+}
+
+const { name, level } = Astro.props;
+---
+
+<div class="skill-bar">
+  <div class="flex justify-between items-center mb-1">
+    <span class="text-sm font-medium text-gray-700">{name}</span>
+    <span class="text-xs text-gray-400">{level}%</span>
+  </div>
+  <div class="skill-bar-track">
+    <div class="skill-bar-fill" data-level={level}></div>
+  </div>
+</div>

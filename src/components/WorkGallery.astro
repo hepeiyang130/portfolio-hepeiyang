@@ -1,0 +1,175 @@
+---
+/**
+ * 作品集画廊组件
+ */
+
+import { t } from '../i18n/utils';
+
+interface WorkItem {
+  title: string;
+  summary?: string;
+  category: string;   // 'brand' | 'creative' | 'poster' | 'aigc'
+  images: string[];   // 图片路径数组
+  type: string;       // 'static'
+  detailUrl?: string;
+}
+
+interface Props {
+  locale?: string;
+  works: WorkItem[];
+}
+
+const { locale = 'zh', works = [] } = Astro.props;
+
+const categoryLabels: Record<string, string> = {
+  brand: t('works.filterBrand', locale),
+  creative: t('works.filterCreative', locale),
+  poster: t('works.filterPoster', locale),
+  aigc: t('works.filterAigc', locale),
+};
+
+const availableCategories = Array.from(new Set(works.map(work => work.category)));
+const filters = [
+  { key: 'all', label: t('works.filterAll', locale) },
+  ...availableCategories.map(category => ({
+    key: category,
+    label: categoryLabels[category] ?? category,
+  })),
+];
+---
+
+<section id="works" class="section-container">
+  <h2 class="section-title reveal">{t('works.sectionTitle', locale)}</h2>
+
+  <!-- 分类筛选标签 -->
+  <div class="flex flex-wrap gap-2 mb-8 reveal" id="work-filters">
+    {filters.map((f, i) => (
+      <button
+        type="button"
+        class={`filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all ${i === 0 ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
+        data-filter={f.key}
+        aria-pressed={i === 0 ? 'true' : 'false'}
+      >
+        {f.label}
+      </button>
+    ))}
+  </div>
+
+  <!-- 作品网格 -->
+  <div class="works-grid stagger-container" id="works-grid">
+
+    {works.length === 0 && (
+      <!-- 占位：没有作品数据时显示 -->
+      <div class="col-span-full text-center py-20 text-gray-400">
+        <p>{locale === 'zh' ? '作品内容正在整理中。' : 'Portfolio items are being prepared.'}</p>
+        <p class="text-sm mt-2">{locale === 'zh' ? '后续可继续补充品牌、文创设计、AIGC 或海报作品。' : 'Brand, cultural creative, AIGC, and poster projects can be added later.'}</p>
+      </div>
+    )}
+
+    {works.map((work) => (
+      <div class="stagger-item work-card relative h-full" data-category={work.category}>
+        <a
+          href={work.detailUrl ?? work.images[0]}
+          class="gallery-item flex h-full flex-col rounded-lg overflow-hidden cursor-pointer group border border-gray-100 bg-white shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg"
+        >
+        <div class="relative aspect-[4/5] overflow-hidden bg-gray-100">
+        <img
+          src={work.images[0]}
+          alt={work.title}
+          class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
+          loading="lazy"
+        />
+        <div class="work-image-fallback absolute inset-0 hidden items-center justify-center bg-gradient-to-br from-gray-900 via-slate-800 to-teal-900 px-4 text-center text-sm font-medium text-white">
+          {work.title}
+        </div>
+        <div class="gallery-overlay">
+          <span class="text-white font-medium text-sm">{work.title}</span>
+          <span class="text-white/70 text-xs mt-1">{categoryLabels[work.category] ?? work.category}</span>
+        </div>
+        </div>
+        <div class="work-card__body">
+          <span class="text-sm font-semibold text-gray-900 line-clamp-1">{work.title}</span>
+          <span class="mt-1 text-xs text-gray-500">{categoryLabels[work.category] ?? work.category}</span>
+          {work.summary && (
+            <span class="mt-2 line-clamp-2 text-xs leading-5 text-gray-500">{work.summary}</span>
+          )}
+        </div>
+        </a>
+      </div>
+    ))}
+
+  </div>
+</section>
+
+<style>
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .work-card {
+    min-width: 0;
+  }
+
+  .work-card__body {
+    display: flex;
+    min-height: 6.25rem;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0.85rem 0.9rem;
+  }
+
+  @media (min-width: 640px) {
+    .works-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .works-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-btn'));
+    const items = Array.from(document.querySelectorAll<HTMLElement>('#works-grid > [data-category]'));
+
+    const setActiveButton = (activeButton: HTMLButtonElement) => {
+      buttons.forEach((button) => {
+        const isActive = button === activeButton;
+        button.classList.toggle('bg-indigo-600', isActive);
+        button.classList.toggle('text-white', isActive);
+        button.classList.toggle('bg-gray-100', !isActive);
+        button.classList.toggle('text-gray-600', !isActive);
+        button.classList.toggle('hover:bg-gray-200', !isActive);
+        button.setAttribute('aria-pressed', String(isActive));
+      });
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter ?? 'all';
+        setActiveButton(button);
+
+        items.forEach((item) => {
+          const shouldShow = filter === 'all' || item.dataset.category === filter;
+          item.classList.toggle('hidden', !shouldShow);
+        });
+      });
+    });
+
+    document.querySelectorAll<HTMLImageElement>('#works-grid img').forEach((image) => {
+      image.addEventListener('error', () => {
+        image.classList.add('opacity-0');
+        image.nextElementSibling?.classList.remove('hidden');
+        image.nextElementSibling?.classList.add('flex');
+      }, { once: true });
+    });
+  });
+</script>

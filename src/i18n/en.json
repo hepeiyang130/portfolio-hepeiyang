@@ -1,0 +1,114 @@
+{
+  "nav": {
+    "projects": "Projects",
+    "works": "Portfolio",
+    "resume": "Resume",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "hero": {
+    "name": "He Peiyang",
+    "title": "Visual Engineer",
+    "tagline": "Design-Driven · Code-Crafted · Creativity-Delivered",
+    "eyebrow": "Personal Brand Site / Visual & Interactive Portfolio",
+    "headline": "Visual Design & Digital Experience",
+    "description": "Explore my design work, project practice, and creative background. This site gives a quick view of my visual taste, execution ability, and how I turn ideas into finished work.",
+    "primaryCta": "View Work",
+    "secondaryCta": "About Me",
+    "metricWorks": "Selected visual works",
+    "metricProjects": "Published dev projects",
+    "metricProfile": "GPA / Top 20 major rank",
+    "scrollDown": "Scroll Down"
+  },
+  "projects": {
+    "sectionTitle": "Projects",
+    "viewLive": "Live Demo",
+    "viewSource": "Source Code"
+  },
+  "works": {
+    "sectionTitle": "Portfolio",
+    "filterAll": "All",
+    "filterBrand": "Brand",
+    "filterCreative": "Cultural Creative",
+    "filterPoster": "Poster",
+    "filterAigc": "AIGC Design",
+    "viewWork": "View Work"
+  },
+  "resume": {
+    "sectionTitle": "Resume",
+    "downloadPdf": "Download PDF",
+    "generatePdf": "Generate Online Resume",
+    "generatingPdf": "Generating...",
+    "education": "Education",
+    "experience": "Experience",
+    "skills": "Skills"
+  },
+  "about": {
+    "sectionTitle": "About Me",
+    "bio": "I come from a Visual Communication Design background and keep expanding my practice into frontend development, AIGC, and agent-based workflows. I care about the full path from research and judgment to execution and launch.",
+    "highlights": {
+      "veteran": "Veteran",
+      "designer": "Visual Designer",
+      "developer": "Full-Stack Dev",
+      "aiExplorer": "AI Explorer"
+    },
+    "traits": {
+      "title": "Strengths",
+      "items": [
+        {
+          "label": "Reliable Execution",
+          "text": "Military and campus leadership experience shaped a steady, goal-driven working style."
+        },
+        {
+          "label": "Active Learning",
+          "text": "I keep learning design, frontend, and AI tools, testing quickly and turning practice into method."
+        },
+        {
+          "label": "Communication",
+          "text": "Training, event coordination, and project work gave me practical team organization experience."
+        },
+        {
+          "label": "Design To Launch",
+          "text": "I connect brand visuals, layout, cultural creative design, and accessible web implementation."
+        }
+      ]
+    },
+    "interests": {
+      "title": "Interests",
+      "items": ["Brand Visuals", "Cultural Creative", "Infographics", "AIGC Design", "Web Development", "Vibe Coding"]
+    },
+    "stats": {
+      "gpaLabel": "GPA",
+      "rankLabel": "Major Rank",
+      "rankValue": "Top 20",
+      "experienceLabel": "Organization",
+      "experienceValue": "200+ served"
+    },
+    "education": {
+      "military": {
+        "period": "2019 - 2021",
+        "title": "Airborne Corps Service",
+        "location": "Hubei"
+      },
+      "college": {
+        "period": "2021 - 2024",
+        "title": "Yantai Nanshan University",
+        "subtitle": "Advertising Art & Design",
+        "location": "Shandong"
+      },
+      "university": {
+        "period": "2024 - Present",
+        "title": "Anhui Art Institute",
+        "subtitle": "Visual Communication Design (Bachelor)",
+        "location": "Anhui"
+      }
+    }
+  },
+  "contact": {
+    "sectionTitle": "Contact",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone",
+    "githubLabel": "GitHub",
+    "footer": "© 2026 He Peiyang All Rights Reserved"
+  }
+}

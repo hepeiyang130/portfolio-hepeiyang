@@ -1,0 +1,114 @@
+{
+  "nav": {
+    "projects": "项目",
+    "works": "作品集",
+    "resume": "简历",
+    "about": "关于我",
+    "contact": "联系"
+  },
+  "hero": {
+    "name": "何沛阳",
+    "title": "视觉工程师",
+    "tagline": "设计驱动 · 代码实现 · 创意落地",
+    "eyebrow": "个人品牌官网 / 视觉与交互作品集",
+    "headline": "视觉设计与数字体验",
+    "description": "这里展示我的设计作品、项目实践与成长经历。你可以快速了解我的审美方向、执行能力，以及我如何把想法做成真实可见的成果。",
+    "primaryCta": "查看作品",
+    "secondaryCta": "了解经历",
+    "metricWorks": "精选视觉作品",
+    "metricProjects": "已上线开发项目",
+    "metricProfile": "GPA / 专业前20",
+    "scrollDown": "向下滚动"
+  },
+  "projects": {
+    "sectionTitle": "开发项目",
+    "viewLive": "在线预览",
+    "viewSource": "查看源码"
+  },
+  "works": {
+    "sectionTitle": "作品集",
+    "filterAll": "全部",
+    "filterBrand": "品牌",
+    "filterCreative": "文创设计",
+    "filterPoster": "海报",
+    "filterAigc": "AIGC设计",
+    "viewWork": "查看作品"
+  },
+  "resume": {
+    "sectionTitle": "简历",
+    "downloadPdf": "下载PDF简历",
+    "generatePdf": "生成在线简历",
+    "generatingPdf": "生成中...",
+    "education": "教育经历",
+    "experience": "项目经历",
+    "skills": "专业技能"
+  },
+  "about": {
+    "sectionTitle": "关于我",
+    "bio": "我来自视觉传达设计专业，也在持续把前端开发、AIGC 和智能体工作流纳入自己的创作方法。比起只做一张好看的图，我更在意从调研、判断、执行到落地的完整过程。",
+    "highlights": {
+      "veteran": "空降退役士兵",
+      "designer": "视觉设计师",
+      "developer": "全栈开发者",
+      "aiExplorer": "AI探索者"
+    },
+    "traits": {
+      "title": "个人特点",
+      "items": [
+        {
+          "label": "执行稳定",
+          "text": "有部队服役和校园组织经历，习惯把目标拆清楚、按节奏推进。"
+        },
+        {
+          "label": "学习主动",
+          "text": "保持对设计、前端和 AI 工具的持续学习，愿意快速试错并沉淀方法。"
+        },
+        {
+          "label": "沟通组织",
+          "text": "参与军训带队、体育赛事协办和项目协作，能把人、事、时间协调起来。"
+        },
+        {
+          "label": "审美落地",
+          "text": "关注品牌视觉、版式、文创和数字界面的统一表达，也能把方案做成可访问页面。"
+        }
+      ]
+    },
+    "interests": {
+      "title": "兴趣方向",
+      "items": ["品牌视觉", "文创设计", "信息可视化", "AIGC设计", "Web开发", "Vibe Coding"]
+    },
+    "stats": {
+      "gpaLabel": "GPA",
+      "rankLabel": "专业排名",
+      "rankValue": "前20",
+      "experienceLabel": "组织经历",
+      "experienceValue": "200+人次服务"
+    },
+    "education": {
+      "military": {
+        "period": "2019 - 2021",
+        "title": "空降兵部队服役",
+        "location": "湖北"
+      },
+      "college": {
+        "period": "2021 - 2024",
+        "title": "烟台南山学院",
+        "subtitle": "广告艺术设计",
+        "location": "山东"
+      },
+      "university": {
+        "period": "2024 - 至今",
+        "title": "安徽艺术学院",
+        "subtitle": "视觉传达设计（专升本）",
+        "location": "安徽"
+      }
+    }
+  },
+  "contact": {
+    "sectionTitle": "联系我",
+    "emailLabel": "邮箱",
+    "phoneLabel": "电话",
+    "githubLabel": "GitHub",
+    "footer": "© 2026 何沛阳 All Rights Reserved"
+  }
+}

@@ -1,0 +1,349 @@
+---
+/**
+ * 简历板块
+ */
+
+import SkillBar from './SkillBar.astro';
+import { t } from '../i18n/utils';
+
+interface Props {
+  locale?: string;
+}
+
+const { locale = 'zh' } = Astro.props;
+
+const educationItems = [
+  {
+    period: t('about.education.military.period', locale),
+    title: t('about.education.military.title', locale),
+    meta: t('about.education.military.location', locale),
+  },
+  {
+    period: t('about.education.college.period', locale),
+    title: t('about.education.college.title', locale),
+    meta: `${t('about.education.college.subtitle', locale)} · ${t('about.education.college.location', locale)}`,
+  },
+  {
+    period: t('about.education.university.period', locale),
+    title: t('about.education.university.title', locale),
+    meta: `${t('about.education.university.subtitle', locale)} · ${t('about.education.university.location', locale)}`,
+  },
+];
+
+const skills = locale === 'zh'
+  ? [
+      { name: 'Photoshop', level: 90 },
+      { name: 'Illustrator', level: 85 },
+      { name: 'After Effects', level: 75 },
+      { name: 'Premiere Pro', level: 80 },
+      { name: 'Stable Diffusion / Midjourney', level: 75 },
+      { name: 'Vibe Coding', level: 85 },
+      { name: 'AI Agents（OpenClaw / Claude Code / Codex）', level: 85 },
+      { name: 'HTML / CSS / JavaScript', level: 75 },
+      { name: 'Next.js / React', level: 65 },
+      { name: 'Tailwind CSS', level: 80 },
+    ]
+  : [
+      { name: 'Photoshop', level: 90 },
+      { name: 'Illustrator', level: 85 },
+      { name: 'After Effects', level: 75 },
+      { name: 'Premiere Pro', level: 80 },
+      { name: 'Stable Diffusion / Midjourney', level: 75 },
+      { name: 'Vibe Coding', level: 85 },
+      { name: 'AI Agents (OpenClaw / Claude Code / Codex)', level: 85 },
+      { name: 'HTML / CSS / JavaScript', level: 75 },
+      { name: 'Next.js / React', level: 65 },
+      { name: 'Tailwind CSS', level: 80 },
+    ];
+
+const experiences = locale === 'zh'
+  ? [
+      {
+        period: '2024/12 - 2025/01',
+        title: '润美跨境电商公司 · 设计师&运营',
+        detail: '主导品牌VI系统升级，负责5个国际站店铺视觉优化'
+      },
+      {
+        period: '2025/02 - 2025/06',
+        title: '宣州鸡品牌项目 · 负责人',
+        detail: '主导8套包装及全域视觉系统设计，融合非遗元素'
+      },
+      {
+        period: '2025',
+        title: '安拓 AIGC 提效项目 · 视觉与流程优化',
+        detail: '结合 AIGC 工具提升素材生成、方案发散与设计执行效率'
+      },
+      {
+        period: '2025',
+        title: '寿县文创信息可视化 · 设计实践',
+        detail: '围绕地域文化内容进行信息梳理、视觉转译与文创表达'
+      },
+    ]
+  : [
+      {
+        period: '2024/12 - 2025/01',
+        title: 'Runmei Cross-border E-commerce · Designer & Operator',
+        detail: 'Led VI system updates and optimized visual presentation for five international stores'
+      },
+      {
+        period: '2025/02 - 2025/06',
+        title: 'Xuanzhou Chicken Brand Project · Lead Designer',
+        detail: 'Led package design and visual system development with intangible cultural heritage elements'
+      },
+      {
+        period: '2025',
+        title: 'Antuo AIGC Efficiency Project · Visual Workflow Optimization',
+        detail: 'Used AIGC tools to improve ideation, asset generation, and design execution efficiency'
+      },
+      {
+        period: '2025',
+        title: 'Shouxian Cultural Creative Information Visualization · Design Practice',
+        detail: 'Organized regional culture content and translated it into visual and cultural creative outputs'
+      },
+    ];
+
+const campusItems = locale === 'zh'
+  ? [
+      '两届表演方队军训教官，负责40人+新生方队训练',
+      '体育部副部长，协办院级赛事并服务200+人次',
+      '广告系内务班长，负责日常协调与执行',
+    ]
+  : [
+      'Drill instructor for 40+ freshmen training groups',
+      'Deputy director of sports department, supporting 200+ participants',
+      'Class discipline lead for daily coordination and execution',
+    ];
+
+const printLabels = locale === 'zh'
+  ? {
+      title: '何沛阳',
+      role: '视觉工程师',
+      education: '教育经历',
+      experience: '项目经历',
+      skills: '技能',
+    }
+  : {
+      title: 'He Peiyang',
+      role: 'Visual Engineer',
+      education: 'Education',
+      experience: 'Experience',
+      skills: 'Skills',
+    };
+---
+
+<section id="resume" class="section-container bg-white">
+  <h2 class="section-title reveal">{t('resume.sectionTitle', locale)}</h2>
+
+  <div class="resume-grid">
+
+    <!-- 左列：时间线 -->
+    <div class="resume-panel reveal">
+      <!-- 教育经历 -->
+      <h3 class="text-lg font-semibold mb-6">{t('resume.education', locale)}</h3>
+      <div class="timeline resume-timeline mb-8">
+        {educationItems.map(item => (
+          <div class="relative pl-6">
+            <div class="timeline-dot top-1"></div>
+            <p class="text-sm text-indigo-600 font-medium">{item.period}</p>
+            <p class="font-medium">{item.title}</p>
+            <p class="text-sm text-gray-500">{item.meta}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- 项目经历 -->
+      <h3 class="text-lg font-semibold mb-6">{t('resume.experience', locale)}</h3>
+      <div class="timeline resume-timeline">
+
+        {experiences.map(item => (
+          <div class="relative pl-6">
+            <div class="timeline-dot top-1"></div>
+            <p class="text-sm text-indigo-600 font-medium">{item.period}</p>
+            <p class="font-medium">{item.title}</p>
+            <p class="text-sm text-gray-500">{item.detail}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="resume-campus">
+        <h3 class="text-lg font-semibold mb-4">{locale === 'zh' ? '校园经历' : 'Campus'}</h3>
+        <ul>
+          {campusItems.map(item => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <!-- 右列：技能 + 按钮 -->
+    <div class="resume-panel reveal">
+      <h3 class="text-lg font-semibold mb-6">{t('resume.skills', locale)}</h3>
+
+      <div class="resume-skills">
+        {skills.map(skill => (
+          <SkillBar name={skill.name} level={skill.level} />
+        ))}
+      </div>
+
+      <div class="resume-actions">
+        <a href="/resume/何沛阳-简历.pdf" download class="btn-primary">
+          {t('resume.downloadPdf', locale)}
+        </a>
+        <button id="generate-pdf-btn" class="btn-outline" type="button" data-generating-label={t('resume.generatingPdf', locale)}>
+          {t('resume.generatePdf', locale)}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="resume-print">
+    <h1 style="font-size: 20px; margin-bottom: 8px;">{printLabels.title}</h1>
+    <p style="font-size: 12px; color: #666; margin-bottom: 16px;">
+      {printLabels.role} | 2794851509@qq.com | 18715417623 | github.com/hepeiyang130
+    </p>
+    <h2>{printLabels.education}</h2>
+    {educationItems.map(item => (
+      <p>{item.period} {item.title} / {item.meta}</p>
+    ))}
+    <h2>{printLabels.experience}</h2>
+    {experiences.map(item => (
+      <p>{item.title}: {item.detail}</p>
+    ))}
+    <h2>{printLabels.skills}</h2>
+    <p>{skills.map(skill => skill.name).join(' / ')}</p>
+  </div>
+</section>
+
+<style>
+  .resume-grid {
+    display: grid;
+    align-items: stretch;
+    gap: 1.4rem;
+  }
+
+  @media (min-width: 768px) {
+    .resume-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .resume-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 42rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.85rem;
+    background: #fff;
+    padding: 1.25rem;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.055);
+  }
+
+  .resume-timeline {
+    display: grid;
+    gap: 0.95rem;
+  }
+
+  .resume-campus {
+    margin-top: auto;
+    border-top: 1px solid #f3f4f6;
+    padding-top: 1rem;
+  }
+
+  .resume-campus ul {
+    display: grid;
+    gap: 0.45rem;
+    color: #6b7280;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .resume-campus li {
+    position: relative;
+    padding-left: 1rem;
+  }
+
+  .resume-campus li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 999px;
+    background: #6366f1;
+  }
+
+  .resume-panel h3 {
+    margin-bottom: 1rem;
+  }
+
+  .resume-skills {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.85rem;
+    min-height: 0;
+  }
+
+  :global(.resume-skills .skill-bar) {
+    margin-bottom: 0;
+  }
+
+  .resume-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: auto;
+    border-top: 1px solid #f3f4f6;
+    padding-top: 1rem;
+  }
+
+  @media (max-width: 767px) {
+    .resume-panel {
+      min-height: 0;
+    }
+
+    .resume-skills {
+      gap: 1rem;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .resume-actions {
+      flex-direction: column;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('generate-pdf-btn');
+    const printDiv = document.getElementById('resume-print');
+
+    btn?.addEventListener('click', async () => {
+      if (!printDiv) return;
+
+      const originalText = btn.textContent;
+      btn.textContent = btn.dataset.generatingLabel ?? 'Generating...';
+      btn.setAttribute('disabled', 'true');
+
+      try {
+        const html2pdf = (await import('html2pdf.js')).default;
+        await document.fonts.ready;
+        printDiv.style.display = 'block';
+        await html2pdf().set({
+          margin: 10,
+          filename: '何沛阳-简历.pdf',
+          image: { type: 'jpeg', quality: 0.95 },
+          html2canvas: { scale: 2, useCORS: true },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        }).from(printDiv).save();
+      } finally {
+        printDiv.style.display = 'none';
+        btn.textContent = originalText ?? '';
+        btn.removeAttribute('disabled');
+      }
+    });
+  });
+</script>

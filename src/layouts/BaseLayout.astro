@@ -1,0 +1,138 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+
+interface Props {
+  title?: string;
+  locale?: string;
+  description?: string;
+}
+
+const { title = '何沛阳 | 视觉工程师', locale = 'zh', description = '何沛阳的个人作品集网站' } = Astro.props;
+const siteBase = Astro.site ?? new URL('https://hepeiyang.com');
+const canonicalUrl = new URL(Astro.url.pathname, siteBase).toString();
+const ogImageUrl = new URL('/images/avatar.jpg', siteBase).toString();
+---
+
+<!DOCTYPE html>
+<html lang={locale === 'zh' ? 'zh-CN' : 'en'}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <title>{title}</title>
+  <link rel="canonical" href={canonicalUrl} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Google Fonts: Inter (英文) + Noto Sans SC (中文) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:locale" content={locale === 'zh' ? 'zh_CN' : 'en_US'} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImageUrl} />
+</head>
+<body class="antialiased">
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <Navbar locale={locale} />
+
+  <main>
+    <slot />
+  </main>
+
+  <!-- GSAP 全局初始化 -->
+  <script>
+    import { gsap } from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+    gsap.registerPlugin(ScrollTrigger);
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // 通用滚动渐入动画
+      gsap.utils.toArray('.reveal').forEach((el: any) => {
+        gsap.from(el, {
+          y: 60,
+          opacity: 0,
+          duration: 1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 85%',
+            toggleActions: 'play none none none'
+          }
+        });
+      });
+
+      // .stagger-container 内的 .stagger-item 子元素依次出现
+      gsap.utils.toArray('.stagger-container').forEach((container: any) => {
+        const children = container.querySelectorAll('.stagger-item');
+        gsap.from(children, {
+          y: 40,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.15,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: container,
+            start: 'top 80%'
+          }
+        });
+      });
+
+      // 导航栏滚动状态和页面阅读进度
+      const nav = document.querySelector('.navbar');
+      const progress = document.querySelector('.scroll-progress');
+      ScrollTrigger.create({
+        start: 'top -80',
+        onUpdate: (self) => {
+          if (self.progress > 0) {
+            nav?.classList.add('navbar-scrolled');
+          } else {
+            nav?.classList.remove('navbar-scrolled');
+          }
+        }
+      });
+
+      if (progress) {
+        gsap.to(progress, {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: document.documentElement,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 0.2
+          }
+        });
+      }
+
+      // 技能条动画
+      gsap.utils.toArray('.skill-bar-fill').forEach((bar: any) => {
+        const target = parseFloat(bar.dataset.level || '100') / 100;
+        gsap.to(bar, {
+          scaleX: target,
+          duration: 1.2,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: bar,
+            start: 'top 90%'
+          }
+        });
+      });
+
+    });
+  </script>
+
+</body>
+</html>

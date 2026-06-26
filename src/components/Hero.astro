@@ -1,0 +1,610 @@
+---
+/**
+ * Hero 首屏组件
+ */
+
+import { t } from '../i18n/utils';
+
+interface Props {
+  locale?: string;
+}
+
+const { locale = 'zh' } = Astro.props;
+
+const metrics = [
+  { value: '03', label: t('hero.metricProjects', locale) },
+  { value: '05', label: t('hero.metricWorks', locale) },
+  { value: '3.5', label: t('hero.metricProfile', locale) },
+];
+---
+
+<section id="hero" class="hero-surface relative min-h-screen overflow-hidden">
+
+  <!-- 背景装饰层 -->
+  <div class="hero-grid absolute inset-0 opacity-35" aria-hidden="true">
+    <div class="hero-grid-lines"></div>
+    <div class="hero-marquee">VISUAL ENGINEER</div>
+    <div class="hero-diagonal hero-diagonal-a"></div>
+    <div class="hero-diagonal hero-diagonal-b"></div>
+  </div>
+
+  <div class="hero-side-label hidden lg:flex" aria-hidden="true">
+    <span>PORTFOLIO</span>
+    <span>2026</span>
+  </div>
+
+  <!-- 主内容 -->
+  <div id="hero-content" class="relative z-10 mx-auto flex min-h-screen max-w-6xl flex-col items-center justify-center px-6 pb-28 pt-28 text-center md:px-8">
+
+    <p id="hero-name" class="hero-brand-mark">
+      {t('hero.name', locale)} · {t('hero.title', locale)}
+    </p>
+
+    <span id="hero-eyebrow" class="hero-eyebrow">
+      {t('hero.eyebrow', locale)}
+    </span>
+
+    <div class="hero-title-wrap">
+      <span class="hero-index">PORTFOLIO 01</span>
+      <h1 id="hero-title" class="hero-title">
+        {t('hero.headline', locale)}
+      </h1>
+    </div>
+
+    <div id="hero-tagline" class="hero-copy-block">
+      <p>{t('hero.description', locale)}</p>
+    </div>
+
+    <div id="hero-actions" class="mt-9 flex flex-col gap-3 sm:flex-row">
+      <a href="#works" class="hero-primary">
+        {t('hero.primaryCta', locale)}
+      </a>
+      <a href="#about" class="hero-secondary">
+        {t('hero.secondaryCta', locale)}
+      </a>
+    </div>
+
+    <aside id="hero-panel" class="hero-panel" aria-label="Portfolio index">
+      {metrics.map((metric) => (
+        <div class="hero-metric">
+          <span class="hero-metric-value">{metric.value}</span>
+          <span class="hero-metric-label">{metric.label}</span>
+        </div>
+      ))}
+    </aside>
+  </div>
+
+  <!-- 向下滚动指示器 -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2">
+    <a href="#projects" class="hero-scroll">
+      <span>{t('hero.scrollDown', locale)}</span>
+      <span class="hero-scroll-line" aria-hidden="true"></span>
+      <svg class="hero-scroll-icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 5v13" />
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m7 13 5 5 5-5" />
+      </svg>
+    </a>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const name = document.getElementById('hero-name');
+    const title = document.getElementById('hero-title');
+    const tagline = document.getElementById('hero-tagline');
+    const eyebrow = document.getElementById('hero-eyebrow');
+    const actions = document.getElementById('hero-actions');
+    const panel = document.getElementById('hero-panel');
+    const hero = document.getElementById('hero');
+    const content = document.getElementById('hero-content');
+    const marquee = document.querySelector<HTMLElement>('.hero-marquee');
+    const sideLabel = document.querySelector<HTMLElement>('.hero-side-label');
+    const diagonals = document.querySelectorAll<HTMLElement>('.hero-diagonal');
+    const magneticItems = document.querySelectorAll<HTMLElement>('.hero-primary, .hero-secondary');
+
+    if (!name || !title || !tagline || !eyebrow || !actions || !panel) return;
+
+    if (reduceMotion) {
+      gsap.set([name, eyebrow, title, tagline, actions, panel], { opacity: 1, y: 0 });
+      return;
+    }
+
+    const timeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+    timeline
+      .from(name, {
+        y: 18,
+        opacity: 0,
+        duration: 0.55
+      })
+      .from(eyebrow, {
+        y: 18,
+        opacity: 0,
+        duration: 0.55
+      }, 0.12)
+      .from(title, {
+        y: 34,
+        opacity: 0,
+        duration: 0.85
+      }, 0.22)
+      .from(tagline, {
+        y: 22,
+        opacity: 0,
+        duration: 0.7
+      }, 0.42)
+      .from(actions, {
+        y: 20,
+        opacity: 0,
+        duration: 0.6
+      }, 0.58)
+      .from(panel, {
+        y: 28,
+        opacity: 0,
+        duration: 0.85
+      }, 0.35);
+
+    if (hero && content) {
+      gsap.to(content, {
+        y: -34,
+        opacity: 0.78,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: hero,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true
+        }
+      });
+    }
+
+    if (hero && marquee) {
+      gsap.to(marquee, {
+        x: -90,
+        y: -28,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: hero,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true
+        }
+      });
+    }
+
+    if (hero && sideLabel) {
+      gsap.to(sideLabel, {
+        yPercent: -18,
+        opacity: 0.15,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: hero,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true
+        }
+      });
+    }
+
+    if (hero && marquee && window.matchMedia('(pointer: fine)').matches) {
+      const moveX = gsap.quickTo(marquee, 'x', { duration: 0.8, ease: 'power3.out' });
+      const moveY = gsap.quickTo(marquee, 'y', { duration: 0.8, ease: 'power3.out' });
+      const lineRotation = Array.from(diagonals).map((line) =>
+        gsap.quickTo(line, 'rotation', { duration: 0.9, ease: 'power3.out' })
+      );
+
+      hero.addEventListener('pointermove', (event) => {
+        const rect = hero.getBoundingClientRect();
+        const relX = (event.clientX - rect.left) / rect.width - 0.5;
+        const relY = (event.clientY - rect.top) / rect.height - 0.5;
+
+        moveX(-90 + relX * 34);
+        moveY(-28 + relY * 24);
+        lineRotation.forEach((rotate, index) => rotate(-18 + relX * (index === 0 ? 4 : -4)));
+      });
+
+      magneticItems.forEach((item) => {
+        const xTo = gsap.quickTo(item, 'x', { duration: 0.35, ease: 'power3.out' });
+        const yTo = gsap.quickTo(item, 'y', { duration: 0.35, ease: 'power3.out' });
+
+        item.addEventListener('pointermove', (event) => {
+          const rect = item.getBoundingClientRect();
+          xTo((event.clientX - rect.left - rect.width / 2) * 0.18);
+          yTo((event.clientY - rect.top - rect.height / 2) * 0.28);
+        });
+
+        item.addEventListener('pointerleave', () => {
+          xTo(0);
+          yTo(0);
+        });
+      });
+    }
+  });
+</script>
+
+<style>
+  .hero-surface {
+    background:
+      radial-gradient(circle at 77% 27%, rgba(20, 184, 166, 0.18), transparent 28%),
+      radial-gradient(circle at 20% 78%, rgba(245, 158, 11, 0.13), transparent 30%),
+      linear-gradient(135deg, #11110f 0%, #171717 48%, #0d1720 100%);
+  }
+
+  .hero-grid {
+    animation: hero-drift 18s ease-in-out infinite alternate;
+  }
+
+  .hero-grid-lines {
+    position: absolute;
+    inset: -20%;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: linear-gradient(to bottom, transparent, black 16%, black 82%, transparent);
+  }
+
+  .hero-marquee {
+    position: absolute;
+    right: -0.08em;
+    bottom: 4vh;
+    color: rgba(255, 255, 255, 0.035);
+    font-size: clamp(4.5rem, 14vw, 14rem);
+    font-weight: 800;
+    line-height: 0.85;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .hero-side-label {
+    position: absolute;
+    left: 1.5rem;
+    top: 50%;
+    z-index: 5;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    gap: 1.5rem;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+  }
+
+  .hero-diagonal {
+    position: absolute;
+    width: 70vw;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(45, 212, 191, 0.45), transparent);
+    transform-origin: center;
+  }
+
+  .hero-diagonal-a {
+    top: 22%;
+    left: -10%;
+    transform: rotate(-18deg);
+  }
+
+  .hero-diagonal-b {
+    right: -12%;
+    bottom: 24%;
+    transform: rotate(-18deg);
+    background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.36), transparent);
+  }
+
+  .hero-brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2rem;
+    color: rgba(204, 251, 241, 0.9);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.15rem;
+    margin-top: 1.15rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    padding: 0.45rem 0.85rem;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.72rem;
+    font-weight: 600;
+    backdrop-filter: blur(12px);
+  }
+
+  .hero-title-wrap {
+    position: relative;
+    width: min(100%, 58rem);
+    margin-top: 2.8rem;
+    padding: 2.2rem 0 0;
+  }
+
+  .hero-title-wrap::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(42rem, 78vw);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+    transform: translateX(-50%);
+    animation: hero-rule-reveal 1.2s ease 0.25s both;
+  }
+
+  .hero-index {
+    position: absolute;
+    left: 50%;
+    top: -0.48rem;
+    background: #11110f;
+    padding: 0 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .hero-title {
+    margin: 0 auto;
+    max-width: 36rem;
+    color: #f8fafc;
+    font-size: clamp(2.05rem, 4vw, 3.8rem);
+    font-weight: 660;
+    line-height: 1.12;
+    letter-spacing: 0;
+  }
+
+  .hero-copy-block {
+    margin-top: 1.55rem;
+    max-width: 42rem;
+    color: rgba(255, 255, 255, 0.66);
+    font-size: 1rem;
+    line-height: 1.9;
+  }
+
+  .hero-primary,
+  .hero-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    border-radius: 999px;
+    padding: 0.75rem 1.35rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .hero-primary {
+    background: #f8fafc;
+    color: #111827;
+  }
+
+  .hero-secondary {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .hero-primary:hover,
+  .hero-secondary:hover {
+    transform: translateY(-2px);
+  }
+
+  .hero-primary:hover {
+    box-shadow: 0 12px 35px rgba(248, 250, 252, 0.14);
+  }
+
+  .hero-secondary:hover {
+    border-color: rgba(45, 212, 191, 0.58);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .hero-panel {
+    position: relative;
+    display: grid;
+    width: min(100%, 48rem);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    margin-top: 4.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.045));
+    padding: 0.9rem;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(18px);
+    overflow: hidden;
+  }
+
+  .hero-panel::after {
+    content: '';
+    position: absolute;
+    inset: -40% auto -40% -30%;
+    width: 28%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+    transform: skewX(-18deg);
+    animation: hero-sheen 5.5s ease-in-out 1.6s infinite;
+    pointer-events: none;
+  }
+
+  .hero-metric {
+    display: flex;
+    min-height: 5rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.25rem 1rem;
+    transition: background 0.25s ease, transform 0.25s ease;
+  }
+
+  .hero-metric:hover {
+    background: rgba(255, 255, 255, 0.055);
+    transform: translateY(-1px);
+  }
+
+  .hero-metric + .hero-metric {
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .hero-metric-value {
+    color: #f8fafc;
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .hero-metric-label {
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
+  .hero-scroll {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgba(255, 255, 255, 0.48);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+  }
+
+  .hero-scroll:hover {
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  .hero-scroll-line {
+    position: relative;
+    width: 1px;
+    height: 2.35rem;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .hero-scroll-line::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -70%;
+    width: 100%;
+    height: 70%;
+    background: #2dd4bf;
+    animation: hero-scroll-line 1.8s ease-in-out infinite;
+  }
+
+  .hero-scroll-icon {
+    animation: hero-bounce 1.7s ease-in-out infinite;
+  }
+
+  @keyframes hero-drift {
+    from {
+      transform: translate3d(-10px, -6px, 0);
+    }
+    to {
+      transform: translate3d(10px, 8px, 0);
+    }
+  }
+
+  @keyframes hero-bounce {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(7px);
+    }
+  }
+
+  @keyframes hero-rule-reveal {
+    from {
+      opacity: 0;
+      transform: translateX(-50%) scaleX(0.2);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(-50%) scaleX(1);
+    }
+  }
+
+  @keyframes hero-sheen {
+    0%, 48% {
+      transform: translateX(0) skewX(-18deg);
+      opacity: 0;
+    }
+    58% {
+      opacity: 1;
+    }
+    72%, 100% {
+      transform: translateX(520%) skewX(-18deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes hero-scroll-line {
+    0% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(250%);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .hero-title-wrap {
+      margin-top: 2.2rem;
+      padding-top: 1.8rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 8vw, 2.55rem);
+      line-height: 1.14;
+    }
+
+    .hero-copy-block {
+      font-size: 0.95rem;
+    }
+
+    .hero-panel {
+      grid-template-columns: 1fr;
+      border-radius: 1.25rem;
+      margin-top: 3rem;
+    }
+
+    .hero-metric + .hero-metric {
+      border-left: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-metric-value {
+      font-size: 1.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-grid,
+    .hero-scroll-icon,
+    .hero-scroll-line::after,
+    .hero-title-wrap::before,
+    .hero-panel::after {
+      animation: none;
+    }
+  }
+</style>

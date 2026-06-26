@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import LanguageToggle from '../components/LanguageToggle.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  locale?: string;
+  backHref?: string;
+  backLabel?: string;
+}
+
+const {
+  title,
+  description = '',
+  locale = 'zh',
+  backHref = locale === 'en' ? '/en/#works' : '/#works',
+  backLabel = locale === 'en' ? 'Back to portfolio' : '返回作品集',
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang={locale === 'zh' ? 'zh-CN' : 'en'}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description || title} />
+  <title>{title} | {locale === 'en' ? 'Portfolio' : '作品集'}</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body class="work-detail-body">
+  <header class="work-detail-nav">
+    <a href={backHref} class="work-detail-back">{backLabel}</a>
+    <LanguageToggle locale={locale} />
+  </header>
+  <main>
+    <slot />
+  </main>
+</body>
+</html>
+
+<style>
+  .work-detail-body {
+    background: #f6f7f9;
+    color: #111827;
+  }
+
+  .work-detail-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid #e5e7eb;
+    background: rgba(255, 255, 255, 0.86);
+    padding: 0.9rem clamp(1rem, 4vw, 3rem);
+    backdrop-filter: blur(14px);
+  }
+
+  .work-detail-back {
+    color: #374151;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .work-detail-back:hover {
+    color: #4f46e5;
+  }
+</style>

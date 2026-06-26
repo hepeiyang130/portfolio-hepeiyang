@@ -1,0 +1,38 @@
+---
+/**
+ * H5 交互作品卡片
+ */
+
+interface Props {
+  title: string;
+  thumbnail: string;
+  h5Url: string;
+  category?: string;
+}
+
+const { title, thumbnail, h5Url, category = 'h5' } = Astro.props;
+---
+
+<a
+  href={h5Url}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="stagger-item relative rounded-lg overflow-hidden cursor-pointer group block"
+  data-category={category}
+  data-type="h5"
+>
+  <img
+    src={thumbnail}
+    alt={title}
+    class="w-full aspect-square object-cover transition-transform duration-300 group-hover:scale-110"
+    loading="lazy"
+  />
+  <div class="gallery-overlay rounded-lg">
+    <!-- 播放图标 -->
+    <svg class="w-10 h-10 text-white mb-2" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M8 5v14l11-7z" />
+    </svg>
+    <span class="text-white font-medium text-sm">{title}</span>
+    <span class="text-white/70 text-xs mt-1">H5 互动</span>
+  </div>
+</a>

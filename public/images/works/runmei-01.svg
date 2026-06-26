@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1200" viewBox="0 0 960 1200" role="img" aria-labelledby="title desc">
+  <title id="title">润美跨境电商 VI 系统</title>
+  <desc id="desc">Runmei visual identity placeholder.</desc>
+  <rect width="960" height="1200" fill="#f8fafc"/>
+  <rect x="70" y="70" width="820" height="1060" rx="28" fill="#ffffff" stroke="#e5e7eb" stroke-width="2"/>
+  <rect x="130" y="140" width="700" height="260" rx="24" fill="#111827"/>
+  <text x="170" y="245" font-family="Arial, sans-serif" font-size="58" font-weight="800" fill="#fff">RUNMEI</text>
+  <text x="170" y="304" font-family="Arial, sans-serif" font-size="28" fill="#a7f3d0">Cross-border E-commerce VI</text>
+  <g>
+    <rect x="130" y="480" width="310" height="210" rx="20" fill="#ecfeff"/>
+    <rect x="520" y="480" width="310" height="210" rx="20" fill="#fff7ed"/>
+    <rect x="130" y="750" width="310" height="210" rx="20" fill="#eef2ff"/>
+    <rect x="520" y="750" width="310" height="210" rx="20" fill="#f0fdf4"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#111827" font-size="24" font-weight="700">
+    <text x="170" y="585">Logo System</text>
+    <text x="560" y="585">Product Template</text>
+    <text x="170" y="855">Detail Page</text>
+    <text x="560" y="855">Brand Assets</text>
+  </g>
+  <text x="130" y="1040" font-family="Arial, sans-serif" font-size="22" fill="#6b7280">Replace this placeholder with the final VI presentation image.</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">Personal portfolio website preview</title>
+  <desc id="desc">A dark portfolio interface preview with project and work panels.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="52%" stop-color="#172033"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <g opacity=".22">
+    <path d="M0 120h960M0 240h960M0 360h960M0 480h960M120 0v600M240 0v600M360 0v600M480 0v600M600 0v600M720 0v600M840 0v600" stroke="#fff" stroke-width="1"/>
+  </g>
+  <rect x="82" y="78" width="796" height="444" rx="24" fill="#ffffff" opacity=".94"/>
+  <rect x="114" y="110" width="732" height="54" rx="12" fill="#111827"/>
+  <circle cx="144" cy="137" r="7" fill="#2dd4bf"/>
+  <circle cx="168" cy="137" r="7" fill="#fbbf24"/>
+  <circle cx="192" cy="137" r="7" fill="#818cf8"/>
+  <rect x="118" y="204" width="300" height="154" rx="18" fill="#f3f4f6"/>
+  <rect x="452" y="204" width="390" height="42" rx="10" fill="#111827"/>
+  <rect x="452" y="268" width="310" height="16" rx="8" fill="#9ca3af"/>
+  <rect x="452" y="300" width="350" height="16" rx="8" fill="#d1d5db"/>
+  <rect x="452" y="332" width="214" height="16" rx="8" fill="#d1d5db"/>
+  <rect x="118" y="392" width="214" height="64" rx="14" fill="#0f766e" opacity=".92"/>
+  <rect x="358" y="392" width="214" height="64" rx="14" fill="#4f46e5" opacity=".9"/>
+  <rect x="598" y="392" width="214" height="64" rx="14" fill="#f59e0b" opacity=".9"/>
+  <path d="M156 282h224" stroke="url(#accent)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M156 316h152" stroke="#111827" stroke-width="12" stroke-linecap="round" opacity=".78"/>
+</svg>

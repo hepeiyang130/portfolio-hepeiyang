@@ -1,0 +1,98 @@
+---
+/**
+ * 中文主页（默认）
+ */
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import WorkGallery from '../components/WorkGallery.astro';
+import ResumeSection from '../components/ResumeSection.astro';
+import AboutSection from '../components/AboutSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { t } from '../i18n/utils';
+import { getCollection } from 'astro:content';
+
+const locale = 'zh';
+
+const allProjects = (await getCollection('projects'))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const allWorks = (await getCollection('works'))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const projectsData = allProjects.map(project => ({
+  title: project.data.title,
+  description: project.data.description,
+  techStack: project.data.techStack,
+  screenshot: project.data.screenshot,
+  liveUrl: project.data.liveUrl,
+  sourceUrl: project.data.sourceUrl,
+  previewMode: project.data.previewMode,
+  qrImage: project.data.qrImage,
+}));
+
+const worksData = allWorks.map(work => ({
+  title: work.data.title,
+  summary: work.data.summary,
+  category: work.data.category,
+  images: work.data.images,
+  type: work.data.type,
+  detailUrl: `/works/${work.data.slug}/`,
+}));
+---
+
+<BaseLayout title="何沛阳 | 视觉工程师" locale={locale}>
+
+  <!-- ===== Hero 首屏 ===== -->
+  <Hero locale={locale} />
+
+  <!-- ===== 项目板块 ===== -->
+  <section id="projects" class="section-container">
+    <h2 class="section-title reveal">{t('projects.sectionTitle', locale)}</h2>
+    <div class="projects-grid">
+      {projectsData.map(project => (
+        <ProjectCard
+          title={project.title}
+          description={project.description}
+          techStack={project.techStack}
+          screenshot={project.screenshot}
+          liveUrl={project.liveUrl}
+          sourceUrl={project.sourceUrl}
+          previewMode={project.previewMode}
+          qrImage={project.qrImage}
+          liveLabel={t('projects.viewLive', locale)}
+          sourceLabel={t('projects.viewSource', locale)}
+        />
+      ))}
+    </div>
+  </section>
+
+  <style>
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .projects-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+
+  <!-- ===== 作品集板块 ===== -->
+  <WorkGallery locale={locale} works={worksData} />
+
+  <!-- ===== 简历板块 ===== -->
+  <ResumeSection locale={locale} />
+
+  <!-- ===== 关于我 ===== -->
+  <AboutSection locale={locale} />
+
+  <!-- ===== 联系方式 ===== -->
+  <ContactSection locale={locale} />
+
+</BaseLayout>

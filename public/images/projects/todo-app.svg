@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="title desc">
+  <title id="title">Todo MVP 全栈应用预览</title>
+  <desc id="desc">Todo MVP full-stack application placeholder preview.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="0.55" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="800" fill="url(#bg)"/>
+  <rect x="108" y="94" width="1064" height="612" rx="34" fill="rgba(255,255,255,0.92)"/>
+  <rect x="158" y="154" width="268" height="44" rx="22" fill="#111827"/>
+  <rect x="954" y="154" width="168" height="44" rx="22" fill="#14b8a6"/>
+  <text x="190" y="184" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fff">Todo MVP</text>
+  <g fill="#f3f4f6">
+    <rect x="158" y="250" width="964" height="82" rx="18"/>
+    <rect x="158" y="360" width="964" height="82" rx="18"/>
+    <rect x="158" y="470" width="964" height="82" rx="18"/>
+  </g>
+  <g fill="none" stroke="#14b8a6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M204 292l18 18 38-44"/>
+    <path d="M204 402l18 18 38-44"/>
+    <path d="M204 512l18 18 38-44"/>
+  </g>
+  <g fill="#111827" font-family="Arial, sans-serif">
+    <text x="306" y="300" font-size="26" font-weight="700">Full-stack task workflow</text>
+    <text x="306" y="410" font-size="26" font-weight="700">Supabase realtime sync</text>
+    <text x="306" y="520" font-size="26" font-weight="700">Prisma + Next.js deployment</text>
+  </g>
+  <text x="158" y="642" font-family="Arial, sans-serif" font-size="20" fill="#6b7280">Preview image can be replaced with a live product screenshot later.</text>
+</svg>

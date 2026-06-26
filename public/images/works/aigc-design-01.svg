@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1200" viewBox="0 0 960 1200" role="img" aria-labelledby="title desc">
+  <title id="title">AIGC 视觉设计探索</title>
+  <desc id="desc">AIGC visual design exploration placeholder.</desc>
+  <defs>
+    <linearGradient id="mesh" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="0.42" stop-color="#4338ca"/>
+      <stop offset="1" stop-color="#14b8a6"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="1200" fill="url(#mesh)"/>
+  <circle cx="700" cy="230" r="190" fill="#f59e0b" opacity="0.18"/>
+  <circle cx="230" cy="910" r="240" fill="#2dd4bf" opacity="0.18"/>
+  <rect x="92" y="96" width="776" height="1008" rx="34" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.25)"/>
+  <text x="140" y="220" font-family="Arial, sans-serif" font-size="58" font-weight="800" fill="#fff">AIGC</text>
+  <text x="140" y="280" font-family="Arial, sans-serif" font-size="30" fill="#ccfbf1">Visual Design Exploration</text>
+  <g fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="2">
+    <path d="M140 450c130-110 260 110 390 0s210-68 290 30"/>
+    <path d="M140 560c120 90 220-90 340 0s240 120 340-36"/>
+    <path d="M140 690c150-130 300 120 450 0 76-61 152-68 230-8"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#fff">
+    <text x="140" y="895" font-size="28" font-weight="700">Stable Diffusion</text>
+    <text x="140" y="945" font-size="28" font-weight="700">Midjourney</text>
+    <text x="140" y="995" font-size="28" font-weight="700">Agent Workflow</text>
+  </g>
+</svg>

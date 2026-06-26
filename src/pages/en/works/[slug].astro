@@ -1,0 +1,107 @@
+---
+import WorkDetailLayout from '../../../layouts/WorkDetailLayout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const works = await getCollection('works');
+  return works.map((work) => ({
+    params: { slug: work.data.slug },
+    props: { work },
+  }));
+}
+
+const { work } = Astro.props;
+const categoryLabels: Record<string, string> = {
+  brand: 'Brand Design',
+  creative: 'Cultural Creative',
+  poster: 'Poster',
+  aigc: 'AIGC Design',
+};
+---
+
+<WorkDetailLayout title={work.data.title_en} description={work.data.summary_en} locale="en">
+  <section class="work-hero">
+    <p class="work-eyebrow">{categoryLabels[work.data.category] ?? work.data.category}</p>
+    <h1>{work.data.title_en}</h1>
+    {work.data.summary_en && <p class="work-summary">{work.data.summary_en}</p>}
+  </section>
+
+  <section class="work-images" aria-label={`${work.data.title_en} images`}>
+    {work.data.images.map((image, index) => (
+      <figure class="work-figure">
+        <a href={image} target="_blank" rel="noopener noreferrer">
+          <img src={image} alt={`${work.data.title_en} ${index + 1}`} loading="lazy" />
+        </a>
+      </figure>
+    ))}
+  </section>
+</WorkDetailLayout>
+
+<style>
+  .work-hero {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 5rem 1.25rem 2.5rem;
+  }
+
+  .work-eyebrow {
+    color: #4f46e5;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  h1 {
+    margin-top: 0.65rem;
+    color: #111827;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 720;
+    line-height: 1.1;
+    letter-spacing: 0;
+  }
+
+  .work-summary {
+    max-width: 48rem;
+    margin-top: 1.25rem;
+    color: #64748b;
+    font-size: 1rem;
+    line-height: 1.9;
+  }
+
+  .work-images {
+    columns: 1;
+    column-gap: 1.1rem;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.25rem 5rem;
+  }
+
+  .work-figure {
+    display: inline-block;
+    width: 100%;
+    margin: 0 0 1.1rem;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    background: #fff;
+    box-shadow: 0 10px 32px rgba(15, 23, 42, 0.06);
+    break-inside: avoid;
+  }
+
+  .work-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: 720px) {
+    .work-images {
+      columns: 2;
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .work-images {
+      columns: 3;
+    }
+  }
+</style>

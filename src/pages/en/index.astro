@@ -1,0 +1,89 @@
+---
+/**
+ * 英文主页
+ */
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import WorkGallery from '../../components/WorkGallery.astro';
+import ResumeSection from '../../components/ResumeSection.astro';
+import AboutSection from '../../components/AboutSection.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import { t } from '../../i18n/utils';
+import { getCollection } from 'astro:content';
+
+const locale = 'en';
+
+const allProjects = (await getCollection('projects'))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const allWorks = (await getCollection('works'))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const projectsData = allProjects.map(project => ({
+  title: project.data.title_en,
+  description: project.data.description_en,
+  techStack: project.data.techStack,
+  screenshot: project.data.screenshot,
+  liveUrl: project.data.liveUrl,
+  sourceUrl: project.data.sourceUrl,
+  previewMode: project.data.previewMode,
+  qrImage: project.data.qrImage,
+}));
+
+const worksData = allWorks.map(work => ({
+  title: work.data.title_en,
+  summary: work.data.summary_en,
+  category: work.data.category,
+  images: work.data.images,
+  type: work.data.type,
+  detailUrl: `/en/works/${work.data.slug}/`,
+}));
+---
+
+<BaseLayout title="He Peiyang | Visual Engineer" locale={locale} description="Personal portfolio of He Peiyang - Visual Engineer">
+
+  <Hero locale={locale} />
+
+  <section id="projects" class="section-container">
+    <h2 class="section-title reveal">{t('projects.sectionTitle', locale)}</h2>
+    <div class="projects-grid">
+      {projectsData.map(project => (
+        <ProjectCard
+          title={project.title}
+          description={project.description}
+          techStack={project.techStack}
+          screenshot={project.screenshot}
+          liveUrl={project.liveUrl}
+          sourceUrl={project.sourceUrl}
+          previewMode={project.previewMode}
+          qrImage={project.qrImage}
+          liveLabel={t('projects.viewLive', locale)}
+          sourceLabel={t('projects.viewSource', locale)}
+        />
+      ))}
+    </div>
+  </section>
+
+  <style>
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .projects-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+
+  <WorkGallery locale={locale} works={worksData} />
+  <ResumeSection locale={locale} />
+  <AboutSection locale={locale} />
+  <ContactSection locale={locale} />
+
+</BaseLayout>

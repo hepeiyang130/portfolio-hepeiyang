@@ -1,0 +1,225 @@
+---
+/**
+ * 导航栏组件
+ */
+
+import LanguageToggle from './LanguageToggle.astro';
+import { t } from '../i18n/utils';
+
+interface Props {
+  locale?: string;
+}
+
+const { locale = 'zh' } = Astro.props;
+
+const navLinks = [
+  { href: '#projects', label: t('nav.projects', locale) },
+  { href: '#works', label: t('nav.works', locale) },
+  { href: '#resume', label: t('nav.resume', locale) },
+  { href: '#about', label: t('nav.about', locale) },
+  { href: '#contact', label: t('nav.contact', locale) },
+];
+---
+
+<nav class="navbar fixed top-0 left-0 right-0 z-50 transition-all duration-300 text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+
+      <!-- Logo / 名字 -->
+      <a href={locale === 'en' ? '/en/' : '/'} class="navbar-brand text-lg font-bold transition-colors">
+        {t('hero.name', locale)}
+      </a>
+
+      <!-- 桌面端导航链接 -->
+      <div class="hidden md:flex items-center space-x-8">
+        {navLinks.map(link => (
+          <a
+            href={link.href}
+            class="nav-link relative py-1 text-sm font-medium text-white/75 hover:text-white transition-colors"
+            data-section={link.href.replace('#', '')}
+          >
+            {link.label}
+          </a>
+        ))}
+        <LanguageToggle locale={locale} />
+      </div>
+
+      <!-- 移动端汉堡按钮 -->
+      <button
+        id="menu-toggle"
+        class="hamburger-button md:hidden relative flex h-10 w-10 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span class="hamburger-line hamburger-line-top"></span>
+        <span class="hamburger-line hamburger-line-middle"></span>
+        <span class="hamburger-line hamburger-line-bottom"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 移动端菜单（默认隐藏） -->
+  <div id="mobile-menu" class="md:hidden hidden bg-white/95 backdrop-blur-md border-t">
+    <div class="px-4 py-3 space-y-2">
+      {navLinks.map(link => (
+        <a
+          href={link.href}
+          class="mobile-nav-link block rounded-md px-2 py-2 text-sm font-medium text-gray-600 hover:bg-indigo-50 hover:text-indigo-600 transition-colors"
+          data-section={link.href.replace('#', '')}
+        >
+          {link.label}
+        </a>
+      ))}
+      <div class="pt-2 border-t">
+        <LanguageToggle locale={locale} />
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script>
+  // 汉堡菜单切换
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-section]'));
+    const sections = navLinks
+      .map((link) => link.dataset.section)
+      .filter((section, index, list): section is string => Boolean(section) && list.indexOf(section) === index)
+      .map((section) => document.getElementById(section))
+      .filter((section): section is HTMLElement => Boolean(section));
+
+    const setMenuOpen = (open: boolean) => {
+      menu?.classList.toggle('hidden', !open);
+      toggle?.classList.toggle('is-open', open);
+      toggle?.setAttribute('aria-expanded', String(open));
+    };
+
+    const setActiveSection = (sectionId: string) => {
+      navLinks.forEach((link) => {
+        const isActive = link.dataset.section === sectionId;
+        link.classList.toggle('is-active', isActive);
+        link.setAttribute('aria-current', isActive ? 'true' : 'false');
+      });
+    };
+
+    toggle?.addEventListener('click', () => {
+      setMenuOpen(menu?.classList.contains('hidden') ?? true);
+    });
+
+    // 点击菜单链接后关闭菜单
+    menu?.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        setMenuOpen(false);
+      });
+    });
+
+    if (sections.length > 0) {
+      const visibility = new Map<string, number>();
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          visibility.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        });
+
+        const active = Array.from(visibility.entries())
+          .sort((a, b) => b[1] - a[1])
+          .find(([, ratio]) => ratio > 0.15);
+
+        if (active) {
+          setActiveSection(active[0]);
+        }
+      }, {
+        rootMargin: '-24% 0px -48% 0px',
+        threshold: [0.15, 0.3, 0.5, 0.75]
+      });
+
+      sections.forEach((section) => observer.observe(section));
+    }
+  });
+</script>
+
+<style>
+  .navbar-scrolled {
+    color: #111827;
+  }
+
+  .navbar-scrolled .navbar-brand {
+    color: #111827;
+  }
+
+  .navbar-scrolled .nav-link {
+    color: #4b5563;
+  }
+
+  .navbar-scrolled .nav-link:hover,
+  .navbar-scrolled .nav-link.is-active {
+    color: #4f46e5;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.25rem;
+    height: 2px;
+    border-radius: 999px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.2s ease;
+  }
+
+  .nav-link.is-active {
+    color: #fff;
+  }
+
+  .nav-link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .mobile-nav-link.is-active {
+    background: #eef2ff;
+    color: #4f46e5;
+  }
+
+  .hamburger-line {
+    position: absolute;
+    width: 1.25rem;
+    height: 2px;
+    border-radius: 999px;
+    background: currentColor;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .hamburger-line-top {
+    transform: translateY(-6px);
+  }
+
+  .hamburger-line-bottom {
+    transform: translateY(6px);
+  }
+
+  .hamburger-button.is-open .hamburger-line-top {
+    transform: rotate(45deg);
+  }
+
+  .hamburger-button.is-open .hamburger-line-middle {
+    opacity: 0;
+  }
+
+  .hamburger-button.is-open .hamburger-line-bottom {
+    transform: rotate(-45deg);
+  }
+
+  .navbar-scrolled .hamburger-button {
+    color: #4b5563;
+  }
+
+  .navbar-scrolled .hamburger-button:hover {
+    background: #eef2ff;
+    color: #4f46e5;
+  }
+</style>

@@ -1,0 +1,300 @@
+---
+import { t } from '../i18n/utils';
+
+interface Props {
+  locale?: string;
+}
+
+const { locale = 'zh' } = Astro.props;
+
+const highlights = [
+  { key: 'veteran', color: 'bg-emerald-50 text-emerald-700' },
+  { key: 'designer', color: 'bg-violet-50 text-violet-700' },
+  { key: 'developer', color: 'bg-sky-50 text-sky-700' },
+  { key: 'aiExplorer', color: 'bg-amber-50 text-amber-700' },
+];
+
+const traitItems = t('about.traits.items', locale) as unknown as Array<{ label: string; text: string }>;
+const interestItems = t('about.interests.items', locale) as unknown as string[];
+
+const profileMeta = locale === 'zh'
+  ? ['安徽 · 安庆', '视觉传达设计', '实习立即到岗']
+  : ['Anqing, Anhui', 'Visual Communication', 'Available Now'];
+
+const stats = [
+  { label: t('about.stats.gpaLabel', locale), value: '3.5' },
+  { label: t('about.stats.rankLabel', locale), value: t('about.stats.rankValue', locale) },
+  { label: t('about.stats.experienceLabel', locale), value: t('about.stats.experienceValue', locale) },
+];
+---
+
+<section id="about" class="section-container">
+  <h2 class="section-title reveal">{t('about.sectionTitle', locale)}</h2>
+
+  <div class="about-grid reveal">
+    <aside class="about-profile-card">
+      <div class="about-avatar-shell">
+        <div class="about-avatar-frame">
+          <img
+            src="/images/avatar.jpg"
+            alt={t('hero.name', locale)}
+            class="about-avatar"
+          />
+        </div>
+      </div>
+
+      <div class="about-profile-main">
+        <p class="about-profile-name">{t('hero.name', locale)}</p>
+        <p class="about-profile-role">{t('hero.title', locale)}</p>
+        <div class="about-profile-meta">
+          {profileMeta.map(item => (
+            <span>{item}</span>
+          ))}
+        </div>
+      </div>
+
+      <div class="about-stats">
+        {stats.map(item => (
+          <div class="about-stat-row">
+            <span class="about-stat-label">{item.label}</span>
+            <span class="about-stat-value">{item.value}</span>
+          </div>
+        ))}
+      </div>
+    </aside>
+
+    <div class="about-content-card">
+      <div class="about-highlights">
+        {highlights.map(h => (
+          <span class={`inline-flex items-center rounded-full px-3 py-1.5 text-sm font-medium ${h.color}`}>
+            {t(`about.highlights.${h.key}`, locale)}
+          </span>
+        ))}
+      </div>
+
+      <p class="max-w-3xl text-base leading-relaxed text-gray-600">
+        {t('about.bio', locale)}
+      </p>
+
+      <div class="about-trait-grid">
+        {traitItems.map(item => (
+          <div class="about-trait-card">
+            <p class="about-trait-title">{item.label}</p>
+            <p class="about-trait-text">{item.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="about-interest-block">
+        <p class="mb-3 text-sm font-semibold text-gray-900">{t('about.interests.title', locale)}</p>
+        <div class="flex flex-wrap gap-2">
+          {interestItems.map(item => (
+            <span class="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-600">
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .about-grid {
+      grid-template-columns: minmax(12.5rem, 14rem) minmax(0, 1fr);
+    }
+  }
+
+  .about-profile-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.85rem;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.055);
+  }
+
+  .about-avatar-shell {
+    padding: 0.75rem 0.75rem 0;
+  }
+
+  .about-avatar-frame {
+    width: 100%;
+    max-width: 8.5rem;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 0.7rem;
+    background: #e5e7eb;
+    aspect-ratio: 3 / 4;
+  }
+
+  .about-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .about-profile-main {
+    padding: 0.85rem 0.85rem 0.75rem;
+  }
+
+  .about-profile-name {
+    color: #111827;
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .about-profile-role {
+    margin-top: 0.35rem;
+    color: #4f46e5;
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+
+  .about-profile-meta {
+    display: flex;
+    margin-top: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .about-profile-meta span {
+    border: 1px solid #e5e7eb;
+    border-radius: 999px;
+    background: #f9fafb;
+    padding: 0.3rem 0.5rem;
+    color: #6b7280;
+    font-size: 0.68rem;
+    line-height: 1;
+  }
+
+  .about-stats {
+    margin-top: auto;
+    border-top: 1px solid #f3f4f6;
+  }
+
+  .about-stat-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.68rem 0.85rem;
+  }
+
+  .about-stat-row + .about-stat-row {
+    border-top: 1px solid #f3f4f6;
+  }
+
+  .about-stat-label {
+    color: #8b93a5;
+    font-size: 0.7rem;
+  }
+
+  .about-stat-value {
+    color: #111827;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .about-content-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.85rem;
+    background: #fff;
+    padding: 1.5rem;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.055);
+  }
+
+  .about-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-trait-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .about-trait-card {
+    min-height: 6.9rem;
+    border: 1px solid #eef0f4;
+    border-radius: 0.7rem;
+    background: #fbfcfe;
+    padding: 1.15rem;
+  }
+
+  .about-trait-title {
+    color: #111827;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .about-trait-text {
+    margin-top: 0.65rem;
+    color: #64748b;
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .about-interest-block {
+    margin-top: auto;
+    padding-top: 1.5rem;
+  }
+
+  @media (max-width: 1023px) {
+    .about-profile-card {
+      display: grid;
+      height: auto;
+      grid-template-columns: minmax(0, 9rem) 1fr;
+    }
+
+    .about-avatar-shell {
+      padding: 0.85rem;
+    }
+
+    .about-content-card {
+      padding: 1.25rem;
+    }
+
+    .about-stats {
+      margin-top: 0;
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .about-trait-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-profile-card {
+      display: block;
+    }
+
+    .about-avatar-frame {
+      aspect-ratio: 1 / 1;
+    }
+  }
+</style>
