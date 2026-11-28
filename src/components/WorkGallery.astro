@@ -215,7 +215,7 @@ const thumb = (src: string) => /\.(jpe?g|png)$/i.test(src)
     font-variant-numeric: tabular-nums;
   }
 
-  .work-cat { color: var(--c-ink-soft); font-size: 0.72rem; letter-spacing: 0.12em; }
+  .work-cat { display: block; color: var(--c-ink-soft); font-size: 0.72rem; letter-spacing: 0.12em; }
 
   .work-title {
     margin-top: 0.2rem;
@@ -264,6 +264,8 @@ const thumb = (src: string) => /\.(jpe?g|png)$/i.test(src)
 
 <script>
   import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
 
   document.addEventListener('DOMContentLoaded', () => {
     const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-btn'));
@@ -296,6 +298,21 @@ const thumb = (src: string) => /\.(jpe?g|png)$/i.test(src)
         (image.nextElementSibling as HTMLElement | null)?.style.setProperty('display', 'flex');
       });
     });
+
+    // 图片幕布揭开：滚动到视口时从下往上展开
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.utils.toArray<HTMLElement>('#works-grid .work-media').forEach((media) => {
+        const img = media.querySelector('img');
+        gsap.fromTo(media, { clipPath: 'inset(100% 0% 0% 0%)' }, {
+          clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.out',
+          scrollTrigger: { trigger: media, start: 'top 88%' },
+        });
+        if (img) gsap.fromTo(img, { scale: 1.35 }, {
+          scale: 1.02, duration: 1.8, ease: 'expo.out', clearProps: 'transform',
+          scrollTrigger: { trigger: media, start: 'top 88%' },
+        });
+      });
+    }
 
     // 3D 倾斜：鼠标在卡片上时轻微转向
     if (window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

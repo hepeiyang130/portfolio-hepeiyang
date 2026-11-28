@@ -7,6 +7,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import WorkGallery from '../../components/WorkGallery.astro';
+import Marquee from '../../components/Marquee.astro';
 import ResumeSection from '../../components/ResumeSection.astro';
 import AboutSection from '../../components/AboutSection.astro';
 import ContactSection from '../../components/ContactSection.astro';
@@ -45,6 +46,7 @@ const worksData = allWorks.map(work => ({
 <BaseLayout title="He Peiyang | Visual Engineer" locale={locale} description="Personal portfolio of He Peiyang - Visual Engineer">
 
   <Hero locale={locale} />
+  <Marquee locale={locale} />
 
 
   <WorkGallery locale={locale} works={worksData} />

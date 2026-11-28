@@ -1,0 +1,119 @@
+---
+/**
+ * 大字滚动带：首屏与作品集之间的视觉冲击过渡，滚动时加速并反向
+ */
+
+interface Props {
+  locale?: string;
+}
+
+const { locale = 'zh' } = Astro.props;
+
+const words = locale === 'zh'
+  ? ['品牌视觉', '文创设计', '信息可视化', 'AIGC', '数字体验']
+  : ['BRAND', 'CULTURAL CREATIVE', 'INFOGRAPHICS', 'AIGC', 'DIGITAL'];
+const row = [...words, ...words];
+---
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" data-marquee="1">
+    {[0, 1].map(() => (
+      <div class="marquee-group">
+        {row.map((w, i) => (
+          <span class={i % 2 ? 'marquee-word marquee-word--outline' : 'marquee-word'}>{w}<i class="marquee-star">✦</i></span>
+        ))}
+      </div>
+    ))}
+  </div>
+  <div class="marquee-track marquee-track--alt" data-marquee="-1">
+    {[0, 1].map(() => (
+      <div class="marquee-group">
+        {row.map((w) => (
+          <span class="marquee-word marquee-word--small">VISUAL ENGINEER<i class="marquee-star">/</i>{w}<i class="marquee-star">/</i></span>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((track) => {
+      const dir = Number(track.dataset.marquee);
+      const tween = gsap.to(track, { xPercent: -50 * dir, duration: dir > 0 ? 38 : 50, ease: 'none', repeat: -1 });
+      if (dir < 0) gsap.set(track, { xPercent: -50 });
+
+      // 滚动越快走得越快，并跟随滚动方向
+      ScrollTrigger.create({
+        onUpdate: (self) => {
+          const v = gsap.utils.clamp(-6, 6, self.getVelocity() / 300);
+          gsap.to(tween, { timeScale: (self.direction || 1) * (1 + Math.abs(v)), duration: 0.3, overwrite: true });
+          gsap.to(tween, { timeScale: self.direction || 1, duration: 1.2, delay: 0.3 });
+        },
+      });
+    });
+  });
+</script>
+
+<style>
+  .marquee {
+    position: relative;
+    overflow: hidden;
+    padding: 2.2rem 0;
+    background: var(--c-primary);
+    color: #fff;
+    transform: rotate(-2deg) scale(1.04);
+    margin: -1.5rem 0 1rem;
+    z-index: 5;
+    box-shadow: 0 20px 50px rgba(184, 67, 47, 0.25);
+  }
+
+  .marquee-track { display: flex; width: max-content; will-change: transform; }
+
+  .marquee-track--alt {
+    margin-top: 1.1rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .marquee-group { display: flex; flex-shrink: 0; }
+
+  .marquee-word {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.2rem;
+    padding-right: 2.2rem;
+    font-size: clamp(2.6rem, 6.5vw, 5.6rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .marquee-word--outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.9);
+  }
+
+  .marquee-word--small {
+    gap: 1rem;
+    padding-right: 1rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .marquee-star { font-style: normal; color: #f3c77b; font-size: 0.5em; }
+  .marquee-word--small .marquee-star { font-size: 1em; }
+
+  @media (max-width: 767px) {
+    .marquee { padding: 1.4rem 0; }
+  }
+</style>

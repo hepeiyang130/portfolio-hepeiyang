@@ -18,8 +18,6 @@ images:
   - "/images/works/shouxian-chu-10.png"
   - "/images/works/shouxian-chu-11.png"
   - "/images/works/shouxian-chu-12.jpg"
-  - "/images/works/shouxian-chu-13.jpg"
-  - "/images/works/shouxian-chu-14.jpg"
 type: "static"
 order: 3
 ---
