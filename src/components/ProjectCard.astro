@@ -37,7 +37,7 @@ const qrHelpText = liveLabel === 'Live Demo' ? 'Use your phone to scan and view 
 const closeText = liveLabel === 'Live Demo' ? 'Close' : '关闭';
 ---
 
-<article class="project-card card-hover group">
+<article class="project-card card-hover sheen group">
 
   <!-- 截图 -->
   <div class="project-card__media">
@@ -60,7 +60,7 @@ const closeText = liveLabel === 'Live Demo' ? 'Close' : '关闭';
     <!-- 技术栈标签 -->
     <div class="project-card__stack">
       {techStack.map(tech => (
-        <span class="text-xs px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-600 font-medium">
+        <span class="text-xs px-2.5 py-1 rounded-full border border-[#e7e0d6] text-[#57534e] font-medium">
           {tech}
         </span>
       ))}
@@ -127,10 +127,10 @@ const closeText = liveLabel === 'Live Demo' ? 'Close' : '关闭';
     max-height: 510px;
     flex-direction: column;
     overflow: hidden;
-    border: 1px solid rgb(243 244 246);
-    border-radius: 0.75rem;
+    border: 1px solid var(--c-line);
+    border-radius: 6px;
     background: #fff;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    box-shadow: var(--shadow-sm);
   }
 
   .project-card__media {
@@ -145,11 +145,11 @@ const closeText = liveLabel === 'Live Demo' ? 'Close' : '关闭';
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.3s ease;
+    transition: transform 1s var(--ease-out);
   }
 
   .project-card:hover .project-card__image {
-    transform: scale(1.04);
+    transform: scale(1.07);
   }
 
   .project-card__fallback {
@@ -226,7 +226,7 @@ const closeText = liveLabel === 'Live Demo' ? 'Close' : '关闭';
     margin-top: 0;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem;
-    border-top: 1px solid #f3f4f6;
+    border-top: 1px solid var(--c-line);
     background: #fff;
     padding-top: 0.8rem;
   }
@@ -303,7 +303,7 @@ const closeText = liveLabel === 'Live Demo' ? 'Close' : '关闭';
   }
 
   .qr-modal__eyebrow {
-    color: #6366f1;
+    color: var(--c-primary);
     font-size: 0.75rem;
     font-weight: 600;
   }

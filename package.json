@@ -16,6 +16,11 @@
   "dependencies": {
     "@astrojs/check": "^0.9.9",
     "@tailwindcss/vite": "^4.3.0",
+    "@tsparticles/basic": "^4.6.0",
+    "@tsparticles/engine": "^4.6.0",
+    "@tsparticles/interaction-external-grab": "^4.6.0",
+    "@tsparticles/interaction-external-push": "^4.6.0",
+    "@tsparticles/interaction-particles-links": "^4.6.0",
     "astro": "^6.3.2",
     "esbuild": "0.25.12",
     "glightbox": "^3.3.1",

@@ -8,10 +8,10 @@ interface Props {
 const { locale = 'zh' } = Astro.props;
 
 const highlights = [
-  { key: 'veteran', color: 'bg-emerald-50 text-emerald-700' },
-  { key: 'designer', color: 'bg-violet-50 text-violet-700' },
-  { key: 'developer', color: 'bg-sky-50 text-sky-700' },
-  { key: 'aiExplorer', color: 'bg-amber-50 text-amber-700' },
+  { key: 'veteran', color: 'about-tag about-tag--accent' },
+  { key: 'designer', color: 'about-tag about-tag--primary' },
+  { key: 'developer', color: 'about-tag' },
+  { key: 'aiExplorer', color: 'about-tag about-tag--gold' },
 ];
 
 const traitItems = t('about.traits.items', locale) as unknown as Array<{ label: string; text: string }>;
@@ -29,7 +29,8 @@ const stats = [
 ---
 
 <section id="about" class="section-container">
-  <h2 class="section-title reveal">{t('about.sectionTitle', locale)}</h2>
+  <div class="geo-ring" style="bottom: 4rem; left: -4rem; width: 12rem; height: 12rem;" aria-hidden="true"></div>
+  <h2 class="section-title reveal" data-index="04" data-en="ABOUT">{t('about.sectionTitle', locale)}</h2>
 
   <div class="about-grid reveal">
     <aside class="about-profile-card">
@@ -66,13 +67,13 @@ const stats = [
     <div class="about-content-card">
       <div class="about-highlights">
         {highlights.map(h => (
-          <span class={`inline-flex items-center rounded-full px-3 py-1.5 text-sm font-medium ${h.color}`}>
+          <span class={h.color}>
             {t(`about.highlights.${h.key}`, locale)}
           </span>
         ))}
       </div>
 
-      <p class="max-w-3xl text-base leading-relaxed text-gray-600">
+      <p class="about-bio">
         {t('about.bio', locale)}
       </p>
 
@@ -118,10 +119,10 @@ const stats = [
     height: 100%;
     min-height: 0;
     overflow: hidden;
-    border: 1px solid #e5e7eb;
-    border-radius: 0.85rem;
+    border: 1px solid var(--c-line);
+    border-radius: 6px;
     background: #fff;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.055);
+    box-shadow: var(--shadow-md);
   }
 
   .about-avatar-shell {
@@ -133,10 +134,40 @@ const stats = [
     max-width: 8.5rem;
     margin: 0 auto;
     overflow: hidden;
-    border-radius: 0.7rem;
-    background: #e5e7eb;
+    border-radius: 4px;
+    background: var(--c-paper-deep);
     aspect-ratio: 3 / 4;
+    box-shadow: 6px 6px 0 var(--c-primary);
+    transition: box-shadow 0.5s var(--ease-spring), transform 0.5s var(--ease-spring);
   }
+
+  .about-profile-card:hover .about-avatar-frame {
+    transform: translate(-3px, -3px);
+    box-shadow: 10px 10px 0 var(--c-gold);
+  }
+
+  .about-bio {
+    max-width: 46rem;
+    color: var(--c-ink);
+    font-size: 1.15rem;
+    line-height: 1.95;
+    font-weight: 500;
+  }
+
+  .about-tag {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--c-line);
+    border-radius: 999px;
+    padding: 0.35rem 0.85rem;
+    color: var(--c-ink-soft);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .about-tag--primary { border-color: var(--c-primary); color: var(--c-primary); }
+  .about-tag--gold { border-color: var(--c-gold); color: #9a6a24; }
+  .about-tag--accent { border-color: var(--c-accent); color: var(--c-accent); }
 
   .about-avatar {
     width: 100%;
@@ -158,7 +189,7 @@ const stats = [
 
   .about-profile-role {
     margin-top: 0.35rem;
-    color: #4f46e5;
+    color: var(--c-primary);
     font-size: 0.76rem;
     font-weight: 600;
   }
@@ -216,11 +247,11 @@ const stats = [
     min-width: 0;
     min-height: 0;
     overflow: hidden;
-    border: 1px solid #e5e7eb;
-    border-radius: 0.85rem;
+    border: 1px solid var(--c-line);
+    border-radius: 6px;
     background: #fff;
-    padding: 1.5rem;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.055);
+    padding: 2.25rem;
+    box-shadow: var(--shadow-md);
   }
 
   .about-highlights {
@@ -239,11 +270,29 @@ const stats = [
 
   .about-trait-card {
     min-height: 6.9rem;
-    border: 1px solid #eef0f4;
-    border-radius: 0.7rem;
-    background: #fbfcfe;
-    padding: 1.15rem;
+    position: relative;
+    border: 1px solid var(--c-line);
+    border-radius: 4px;
+    background: var(--c-paper);
+    padding: 1.25rem 1.25rem 1.25rem 1.5rem;
+    transition: transform 0.5s var(--ease-spring), border-color 0.3s;
   }
+
+  .about-trait-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.25rem;
+    bottom: 1.25rem;
+    width: 2px;
+    background: var(--c-primary);
+    transform: scaleY(0.3);
+    transform-origin: top;
+    transition: transform 0.5s var(--ease-out);
+  }
+
+  .about-trait-card:hover { transform: translateY(-3px); border-color: rgba(184, 67, 47, 0.35); }
+  .about-trait-card:hover::before { transform: scaleY(1); }
 
   .about-trait-title {
     color: #111827;

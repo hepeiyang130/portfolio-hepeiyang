@@ -13,8 +13,8 @@ interface Props {
 const { locale = 'zh' } = Astro.props;
 
 const navLinks = [
-  { href: '#projects', label: t('nav.projects', locale) },
   { href: '#works', label: t('nav.works', locale) },
+  { href: '#projects', label: t('nav.projects', locale) },
   { href: '#resume', label: t('nav.resume', locale) },
   { href: '#about', label: t('nav.about', locale) },
   { href: '#contact', label: t('nav.contact', locale) },
@@ -60,12 +60,12 @@ const navLinks = [
   </div>
 
   <!-- 移动端菜单（默认隐藏） -->
-  <div id="mobile-menu" class="md:hidden hidden bg-white/95 backdrop-blur-md border-t">
+  <div id="mobile-menu" class="md:hidden hidden bg-[#faf8f5]/95 backdrop-blur-md border-t">
     <div class="px-4 py-3 space-y-2">
       {navLinks.map(link => (
         <a
           href={link.href}
-          class="mobile-nav-link block rounded-md px-2 py-2 text-sm font-medium text-gray-600 hover:bg-indigo-50 hover:text-indigo-600 transition-colors"
+          class="mobile-nav-link block rounded-md px-2 py-2 text-sm font-medium text-gray-600 hover:bg-orange-50 hover:text-[#b8432f] transition-colors"
           data-section={link.href.replace('#', '')}
         >
           {link.label}
@@ -155,7 +155,7 @@ const navLinks = [
 
   .navbar-scrolled .nav-link:hover,
   .navbar-scrolled .nav-link.is-active {
-    color: #4f46e5;
+    color: #b8432f;
   }
 
   .nav-link::after {
@@ -181,8 +181,8 @@ const navLinks = [
   }
 
   .mobile-nav-link.is-active {
-    background: #eef2ff;
-    color: #4f46e5;
+    background: #f6e6e1;
+    color: #b8432f;
   }
 
   .hamburger-line {
@@ -219,7 +219,7 @@ const navLinks = [
   }
 
   .navbar-scrolled .hamburger-button:hover {
-    background: #eef2ff;
-    color: #4f46e5;
+    background: #f6e6e1;
+    color: #b8432f;
   }
 </style>

@@ -46,8 +46,11 @@ const worksData = allWorks.map(work => ({
 
   <Hero locale={locale} />
 
-  <section id="projects" class="section-container">
-    <h2 class="section-title reveal">{t('projects.sectionTitle', locale)}</h2>
+
+  <WorkGallery locale={locale} works={worksData} />
+
+  <div class="section-band"><section id="projects" class="section-container">
+    <h2 class="section-title reveal" data-index="02" data-en="DEVELOPMENT">{t('projects.sectionTitle', locale)}</h2>
     <div class="projects-grid">
       {projectsData.map(project => (
         <ProjectCard
@@ -64,7 +67,7 @@ const worksData = allWorks.map(work => ({
         />
       ))}
     </div>
-  </section>
+  </section></div>
 
   <style>
     .projects-grid {
@@ -80,8 +83,6 @@ const worksData = allWorks.map(work => ({
       }
     }
   </style>
-
-  <WorkGallery locale={locale} works={worksData} />
   <ResumeSection locale={locale} />
   <AboutSection locale={locale} />
   <ContactSection locale={locale} />

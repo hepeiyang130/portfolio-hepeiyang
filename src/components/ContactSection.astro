@@ -45,8 +45,8 @@ const contacts = [
 ];
 ---
 
-<section id="contact" class="section-container bg-gray-900 text-white">
-  <h2 class="section-title reveal text-white" style="--tw-prose-headings: white;">
+<div class="contact-wrap"><section id="contact" class="section-container text-white">
+  <h2 class="section-title reveal text-white" data-index="05" data-en="CONTACT">
     {t('contact.sectionTitle', locale)}
   </h2>
 
@@ -92,9 +92,17 @@ const contacts = [
       {t('contact.footer', locale)}
     </p>
   </div>
-</section>
+</section></div>
 
 <style>
+  .contact-wrap {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 85% 0%, rgba(184, 67, 47, 0.28), transparent 50%),
+      #12100e;
+  }
+
   #contact.section-container {
     padding-top: 3.5rem;
     padding-bottom: 2.5rem;
@@ -128,17 +136,17 @@ const contacts = [
     align-items: center;
     overflow-wrap: anywhere;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 0.5rem;
-    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
     padding: 0.95rem 0.75rem;
     text-align: center;
-    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    transition: border-color 0.3s ease, background 0.3s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   .contact-card:hover {
-    border-color: rgba(129, 140, 248, 0.36);
+    border-color: rgba(201, 145, 61, 0.5);
     background: rgba(255, 255, 255, 0.1);
-    transform: translateY(-2px);
+    transform: translateY(-4px);
   }
 
   .contact-icon {
@@ -149,14 +157,14 @@ const contacts = [
     justify-content: center;
     margin-bottom: 0.6rem;
     border-radius: 999px;
-    background: rgba(99, 102, 241, 0.2);
-    color: #a5b4fc;
+    background: rgba(212, 82, 60, 0.15);
+    color: #f4a541;
     transition: background 0.2s ease, color 0.2s ease;
   }
 
   .contact-card:hover .contact-icon {
-    background: rgba(99, 102, 241, 0.34);
-    color: #c7d2fe;
+    background: rgba(212, 82, 60, 0.28);
+    color: #fbbf24;
   }
 
   .contact-card--wechat .contact-icon {

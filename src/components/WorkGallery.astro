@@ -1,6 +1,7 @@
 ---
 /**
  * 作品集画廊组件
+ * 杂志式不对称网格：第 1 件作品做大图主推，其余错落排列
  */
 
 import { t } from '../i18n/utils';
@@ -36,64 +37,61 @@ const filters = [
     label: categoryLabels[category] ?? category,
   })),
 ];
+
+// 缩略图：优先用 /images/works/thumbs/ 下压缩过的 webp
+const thumb = (src: string) => /\.(jpe?g|png)$/i.test(src)
+  ? src.replace('/images/works/', '/images/works/thumbs/').replace(/\.(jpe?g|png)$/i, '.webp')
+  : src;
 ---
 
-<section id="works" class="section-container">
-  <h2 class="section-title reveal">{t('works.sectionTitle', locale)}</h2>
+<section id="works" class="section-container works-section">
+  <div class="geo-ring" style="top: 2.5rem; left: 15rem;" aria-hidden="true"></div>
+  <div class="geo-cross" style="top: 4rem; right: 2rem;" aria-hidden="true"></div>
 
-  <!-- 分类筛选标签 -->
-  <div class="flex flex-wrap gap-2 mb-8 reveal" id="work-filters">
-    {filters.map((f, i) => (
-      <button
-        type="button"
-        class={`filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all ${i === 0 ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
-        data-filter={f.key}
-        aria-pressed={i === 0 ? 'true' : 'false'}
-      >
-        {f.label}
-      </button>
-    ))}
+  <div class="works-head">
+    <h2 class="section-title reveal" data-index="01" data-en="SELECTED WORKS">{t('works.sectionTitle', locale)}</h2>
+
+    <div class="works-filters reveal" id="work-filters" role="group">
+      {filters.map((f, i) => (
+        <button
+          type="button"
+          class={`filter-btn ${i === 0 ? 'is-active' : ''}`}
+          data-filter={f.key}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+        >
+          {f.label}
+        </button>
+      ))}
+    </div>
   </div>
 
-  <!-- 作品网格 -->
   <div class="works-grid stagger-container" id="works-grid">
 
     {works.length === 0 && (
-      <!-- 占位：没有作品数据时显示 -->
       <div class="col-span-full text-center py-20 text-gray-400">
         <p>{locale === 'zh' ? '作品内容正在整理中。' : 'Portfolio items are being prepared.'}</p>
-        <p class="text-sm mt-2">{locale === 'zh' ? '后续可继续补充品牌、文创设计、AIGC 或海报作品。' : 'Brand, cultural creative, AIGC, and poster projects can be added later.'}</p>
       </div>
     )}
 
-    {works.map((work) => (
-      <div class="stagger-item work-card relative h-full" data-category={work.category}>
-        <a
-          href={work.detailUrl ?? work.images[0]}
-          class="gallery-item flex h-full flex-col rounded-lg overflow-hidden cursor-pointer group border border-gray-100 bg-white shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg"
-        >
-        <div class="relative aspect-[4/5] overflow-hidden bg-gray-100">
-        <img
-          src={work.images[0]}
-          alt={work.title}
-          class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
-          loading="lazy"
-        />
-        <div class="work-image-fallback absolute inset-0 hidden items-center justify-center bg-gradient-to-br from-gray-900 via-slate-800 to-teal-900 px-4 text-center text-sm font-medium text-white">
-          {work.title}
-        </div>
-        <div class="gallery-overlay">
-          <span class="text-white font-medium text-sm">{work.title}</span>
-          <span class="text-white/70 text-xs mt-1">{categoryLabels[work.category] ?? work.category}</span>
-        </div>
-        </div>
-        <div class="work-card__body">
-          <span class="text-sm font-semibold text-gray-900 line-clamp-1">{work.title}</span>
-          <span class="mt-1 text-xs text-gray-500">{categoryLabels[work.category] ?? work.category}</span>
-          {work.summary && (
-            <span class="mt-2 line-clamp-2 text-xs leading-5 text-gray-500">{work.summary}</span>
-          )}
-        </div>
+    {works.map((work, index) => (
+      <div class={`stagger-item work-card ${index === 0 ? 'work-card--feature' : ''}`} data-category={work.category}>
+        <a href={work.detailUrl ?? work.images[0]} class="work-link gallery-item" data-tilt>
+          <div class="work-media sheen">
+            <img src={thumb(work.images[0])} data-full={work.images[0]} alt={work.title} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" />
+            <div class="work-image-fallback">{work.title}</div>
+            <span class="work-count">{String(work.images.length).padStart(2, '0')} P</span>
+            <div class="gallery-overlay">
+              <span class="work-view">{t('works.viewWork', locale)} →</span>
+            </div>
+          </div>
+          <div class="work-meta">
+            <span class="work-index">{String(index + 1).padStart(2, '0')}</span>
+            <div class="work-text">
+              <span class="work-cat">{categoryLabels[work.category] ?? work.category}</span>
+              <h3 class="work-title">{work.title}</h3>
+              {work.summary && <p class="work-summary">{work.summary}</p>}
+            </div>
+          </div>
         </a>
       </div>
     ))}
@@ -102,74 +100,220 @@ const filters = [
 </section>
 
 <style>
+  .works-section { overflow: visible; }
+
+  .works-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .works-head .section-title { margin-bottom: 0; }
+
+  .works-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  .filter-btn {
+    position: relative;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    color: var(--c-ink-soft);
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: color 0.3s, background 0.3s;
+  }
+
+  .filter-btn:hover { color: var(--c-ink); background: var(--c-paper-deep); }
+  .filter-btn.is-active { background: var(--c-ink); color: #fff; }
+
   .works-grid {
     display: grid;
     grid-template-columns: repeat(1, minmax(0, 1fr));
-    align-items: stretch;
-    gap: 1rem;
+    gap: 2.5rem 1.75rem;
   }
 
-  .work-card {
-    min-width: 0;
+  .work-card { min-width: 0; }
+  .work-card.is-hidden { display: none; }
+
+  .work-link { display: block; color: inherit; text-decoration: none; }
+
+  .work-media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--c-paper-deep);
+    box-shadow: var(--shadow-sm);
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: box-shadow 0.5s ease, transform 0.6s var(--ease-out);
   }
 
-  .work-card__body {
-    display: flex;
-    min-height: 6.25rem;
-    flex-direction: column;
+  .work-link:hover .work-media { box-shadow: var(--shadow-lg); }
+
+  .work-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.02);
+    transition: transform 1.1s var(--ease-out);
+  }
+
+  .work-link:hover .work-media img { transform: scale(1.09); }
+
+  .work-image-fallback {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
     justify-content: center;
-    padding: 0.85rem 0.9rem;
+    background: linear-gradient(135deg, #12100e, #3a1d16);
+    padding: 1rem;
+    color: #f5f1ea;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .work-count {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    padding: 0.25rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(250, 248, 245, 0.85);
+    color: var(--c-ink);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    backdrop-filter: blur(6px);
+  }
+
+  .work-view {
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    transform: translateY(12px);
+    transition: transform 0.5s var(--ease-spring);
+  }
+
+  .work-link:hover .work-view { transform: translateY(0); }
+
+  .work-meta {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    margin-top: 1.1rem;
+  }
+
+  .work-index {
+    color: var(--c-primary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .work-cat { color: var(--c-ink-soft); font-size: 0.72rem; letter-spacing: 0.12em; }
+
+  .work-title {
+    margin-top: 0.2rem;
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.35;
+    background: linear-gradient(var(--c-primary), var(--c-primary)) left bottom / 0% 1px no-repeat;
+    transition: background-size 0.5s var(--ease-out), color 0.3s;
+    display: inline;
+  }
+
+  .work-link:hover .work-title { background-size: 100% 1px; color: var(--c-primary); }
+
+  .work-summary {
+    margin-top: 0.45rem;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    color: var(--c-ink-soft);
+    font-size: 0.84rem;
+    line-height: 1.7;
   }
 
   @media (min-width: 640px) {
-    .works-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    .works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .work-card--feature { grid-column: 1 / -1; }
+    .work-card--feature .work-media { aspect-ratio: 16 / 9; }
   }
 
   @media (min-width: 1024px) {
-    .works-grid {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 0.85rem;
-    }
+    .works-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3.5rem 2rem; }
+    .work-card { grid-column: span 3; }
+    /* 主推作品：左大右文 */
+    .work-card--feature { grid-column: 1 / -1; }
+    .work-card--feature .work-link { display: grid; grid-template-columns: 7fr 5fr; gap: 3rem; align-items: end; }
+    .work-card--feature .work-media { aspect-ratio: 4 / 3; }
+    .work-card--feature .work-meta { margin-top: 0; padding-bottom: 1rem; }
+    .work-card--feature .work-title { font-size: 2.2rem; line-height: 1.2; }
+    .work-card--feature .work-summary { -webkit-line-clamp: 4; font-size: 0.95rem; margin-top: 1rem; }
+    .work-card--feature .work-index { font-size: 3.4rem; line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--c-primary); }
+    /* 错落：第 2、4 件下沉 */
+    .work-card:nth-child(3), .work-card:nth-child(5) { margin-top: 4rem; }
   }
 </style>
 
 <script>
+  import { gsap } from 'gsap';
+
   document.addEventListener('DOMContentLoaded', () => {
     const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-btn'));
     const items = Array.from(document.querySelectorAll<HTMLElement>('#works-grid > [data-category]'));
 
-    const setActiveButton = (activeButton: HTMLButtonElement) => {
-      buttons.forEach((button) => {
-        const isActive = button === activeButton;
-        button.classList.toggle('bg-indigo-600', isActive);
-        button.classList.toggle('text-white', isActive);
-        button.classList.toggle('bg-gray-100', !isActive);
-        button.classList.toggle('text-gray-600', !isActive);
-        button.classList.toggle('hover:bg-gray-200', !isActive);
-        button.setAttribute('aria-pressed', String(isActive));
-      });
-    };
-
     buttons.forEach((button) => {
       button.addEventListener('click', () => {
         const filter = button.dataset.filter ?? 'all';
-        setActiveButton(button);
-
-        items.forEach((item) => {
-          const shouldShow = filter === 'all' || item.dataset.category === filter;
-          item.classList.toggle('hidden', !shouldShow);
+        buttons.forEach((b) => {
+          b.classList.toggle('is-active', b === button);
+          b.setAttribute('aria-pressed', String(b === button));
         });
+
+        const shown = items.filter((item) => filter === 'all' || item.dataset.category === filter);
+        items.forEach((item) => item.classList.toggle('is-hidden', !shown.includes(item)));
+        gsap.fromTo(shown, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.08, ease: 'expo.out' });
       });
     });
 
+    // 缩略图缺失时退回原图，原图也失败则显示文字占位
     document.querySelectorAll<HTMLImageElement>('#works-grid img').forEach((image) => {
       image.addEventListener('error', () => {
-        image.classList.add('opacity-0');
-        image.nextElementSibling?.classList.remove('hidden');
-        image.nextElementSibling?.classList.add('flex');
-      }, { once: true });
+        const original = image.dataset.full;
+        if (original && !image.dataset.retried) {
+          image.dataset.retried = '1';
+          image.src = original;
+          return;
+        }
+        image.style.opacity = '0';
+        (image.nextElementSibling as HTMLElement | null)?.style.setProperty('display', 'flex');
+      });
     });
+
+    // 3D 倾斜：鼠标在卡片上时轻微转向
+    if (window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((card) => {
+        const media = card.querySelector<HTMLElement>('.work-media');
+        if (!media) return;
+        card.addEventListener('pointermove', (e) => {
+          const r = media.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          media.style.setProperty('--ry', `${x * 6}deg`);
+          media.style.setProperty('--rx', `${-y * 6}deg`);
+        });
+        card.addEventListener('pointerleave', () => {
+          media.style.setProperty('--ry', '0deg');
+          media.style.setProperty('--rx', '0deg');
+        });
+      });
+    }
   });
 </script>

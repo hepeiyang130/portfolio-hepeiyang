@@ -47,9 +47,13 @@ const worksData = allWorks.map(work => ({
   <!-- ===== Hero 首屏 ===== -->
   <Hero locale={locale} />
 
+
+  <!-- ===== 作品集板块 ===== -->
+  <WorkGallery locale={locale} works={worksData} />
+
   <!-- ===== 项目板块 ===== -->
-  <section id="projects" class="section-container">
-    <h2 class="section-title reveal">{t('projects.sectionTitle', locale)}</h2>
+  <div class="section-band"><section id="projects" class="section-container">
+    <h2 class="section-title reveal" data-index="02" data-en="DEVELOPMENT">{t('projects.sectionTitle', locale)}</h2>
     <div class="projects-grid">
       {projectsData.map(project => (
         <ProjectCard
@@ -66,7 +70,7 @@ const worksData = allWorks.map(work => ({
         />
       ))}
     </div>
-  </section>
+  </section></div>
 
   <style>
     .projects-grid {
@@ -82,9 +86,6 @@ const worksData = allWorks.map(work => ({
       }
     }
   </style>
-
-  <!-- ===== 作品集板块 ===== -->
-  <WorkGallery locale={locale} works={worksData} />
 
   <!-- ===== 简历板块 ===== -->
   <ResumeSection locale={locale} />

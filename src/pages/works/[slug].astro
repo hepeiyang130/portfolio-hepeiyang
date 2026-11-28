@@ -11,6 +11,9 @@ export async function getStaticPaths() {
 }
 
 const { work } = Astro.props;
+const webSrc = (src: string) => /\.(jpe?g|png)$/i.test(src)
+  ? src.replace('/images/works/', '/images/works/web/').replace(/\.(jpe?g|png)$/i, '.webp')
+  : src;
 const categoryLabels: Record<string, string> = {
   brand: '品牌设计',
   creative: '文创设计',
@@ -30,7 +33,7 @@ const categoryLabels: Record<string, string> = {
     {work.data.images.map((image, index) => (
       <figure class="work-figure">
         <a href={image} target="_blank" rel="noopener noreferrer">
-          <img src={image} alt={`${work.data.title} ${index + 1}`} loading="lazy" />
+          <img src={webSrc(image)} decoding="async" alt={`${work.data.title} ${index + 1}`} loading="lazy" />
         </a>
       </figure>
     ))}
@@ -45,7 +48,7 @@ const categoryLabels: Record<string, string> = {
   }
 
   .work-eyebrow {
-    color: #4f46e5;
+    color: #b8432f;
     font-size: 0.85rem;
     font-weight: 700;
   }

@@ -1,6 +1,7 @@
 ---
 /**
  * Hero 首屏组件
+ * 左侧大字排版 + 右侧几何构图 + 背景粒子（@tsparticles/basic，空闲时懒加载）
  */
 
 import { t } from '../i18n/utils';
@@ -12,599 +13,406 @@ interface Props {
 const { locale = 'zh' } = Astro.props;
 
 const metrics = [
-  { value: '03', label: t('hero.metricProjects', locale) },
   { value: '05', label: t('hero.metricWorks', locale) },
+  { value: '03', label: t('hero.metricProjects', locale) },
   { value: '3.5', label: t('hero.metricProfile', locale) },
 ];
+
+const headline = t('hero.headline', locale);
+// 标题拆两行：第二行做描边强调
+const splitAt = locale === 'zh' ? headline.indexOf('与') : headline.indexOf('&');
+const lineA = splitAt > 0 ? headline.slice(0, splitAt).trim() : headline;
+const lineB = splitAt > 0 ? headline.slice(splitAt).trim() : '';
 ---
 
-<section id="hero" class="hero-surface relative min-h-screen overflow-hidden">
+<section id="hero" class="hero">
+  <div id="hero-particles" class="hero-particles" aria-hidden="true"></div>
+  <div class="hero-grain" aria-hidden="true"></div>
 
-  <!-- 背景装饰层 -->
-  <div class="hero-grid absolute inset-0 opacity-35" aria-hidden="true">
-    <div class="hero-grid-lines"></div>
-    <div class="hero-marquee">VISUAL ENGINEER</div>
-    <div class="hero-diagonal hero-diagonal-a"></div>
-    <div class="hero-diagonal hero-diagonal-b"></div>
+  <!-- 右侧几何构图 -->
+  <div class="hero-geo" aria-hidden="true">
+    <div class="hero-orbit hero-orbit-a"><span></span></div>
+    <div class="hero-orbit hero-orbit-b"><span></span></div>
+    <div class="hero-sun"></div>
+    <div class="hero-diamond"></div>
+    <div class="hero-plus hero-plus-a"></div>
+    <div class="hero-plus hero-plus-b"></div>
+    <div class="hero-bar"></div>
   </div>
 
-  <div class="hero-side-label hidden lg:flex" aria-hidden="true">
-    <span>PORTFOLIO</span>
-    <span>2026</span>
+  <div class="hero-side" aria-hidden="true">
+    <span>PORTFOLIO</span><span class="hero-side-line"></span><span>2026</span>
   </div>
 
-  <!-- 主内容 -->
-  <div id="hero-content" class="relative z-10 mx-auto flex min-h-screen max-w-6xl flex-col items-center justify-center px-6 pb-28 pt-28 text-center md:px-8">
-
-    <p id="hero-name" class="hero-brand-mark">
-      {t('hero.name', locale)} · {t('hero.title', locale)}
+  <div class="hero-inner">
+    <p class="hero-kicker" data-hero>
+      <span class="hero-kicker-dot"></span>
+      {t('hero.name', locale)} <em>/</em> {t('hero.title', locale)}
     </p>
 
-    <span id="hero-eyebrow" class="hero-eyebrow">
-      {t('hero.eyebrow', locale)}
-    </span>
+    <h1 class="hero-title">
+      <span class="hero-line" data-hero><span>{lineA}</span></span>
+      {lineB && <span class="hero-line hero-line-outline" data-hero><span>{lineB}</span></span>}
+    </h1>
 
-    <div class="hero-title-wrap">
-      <span class="hero-index">PORTFOLIO 01</span>
-      <h1 id="hero-title" class="hero-title">
-        {t('hero.headline', locale)}
-      </h1>
-    </div>
+    <p class="hero-copy" data-hero>{t('hero.description', locale)}</p>
 
-    <div id="hero-tagline" class="hero-copy-block">
-      <p>{t('hero.description', locale)}</p>
-    </div>
-
-    <div id="hero-actions" class="mt-9 flex flex-col gap-3 sm:flex-row">
-      <a href="#works" class="hero-primary">
+    <div class="hero-actions" data-hero>
+      <a href="#works" class="hero-btn hero-btn-primary" data-magnetic>
         {t('hero.primaryCta', locale)}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
       </a>
-      <a href="#about" class="hero-secondary">
-        {t('hero.secondaryCta', locale)}
-      </a>
+      <a href="#about" class="hero-btn hero-btn-ghost" data-magnetic>{t('hero.secondaryCta', locale)}</a>
     </div>
 
-    <aside id="hero-panel" class="hero-panel" aria-label="Portfolio index">
-      {metrics.map((metric) => (
+    <dl class="hero-metrics" data-hero>
+      {metrics.map((m) => (
         <div class="hero-metric">
-          <span class="hero-metric-value">{metric.value}</span>
-          <span class="hero-metric-label">{metric.label}</span>
+          <dt class="hero-metric-value" data-count={m.value}>{m.value}</dt>
+          <dd class="hero-metric-label">{m.label}</dd>
         </div>
       ))}
-    </aside>
+    </dl>
   </div>
 
-  <!-- 向下滚动指示器 -->
-  <div class="absolute bottom-8 left-1/2 -translate-x-1/2">
-    <a href="#projects" class="hero-scroll">
-      <span>{t('hero.scrollDown', locale)}</span>
-      <span class="hero-scroll-line" aria-hidden="true"></span>
-      <svg class="hero-scroll-icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 5v13" />
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m7 13 5 5 5-5" />
-      </svg>
-    </a>
-  </div>
+  <a href="#works" class="hero-scroll" aria-label={t('hero.scrollDown', locale)}>
+    <span>{t('hero.scrollDown', locale)}</span>
+    <span class="hero-scroll-line" aria-hidden="true"></span>
+  </a>
 </section>
 
 <script>
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { mountParticles } from '../scripts/particles';
 
   gsap.registerPlugin(ScrollTrigger);
 
   document.addEventListener('DOMContentLoaded', () => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const name = document.getElementById('hero-name');
-    const title = document.getElementById('hero-title');
-    const tagline = document.getElementById('hero-tagline');
-    const eyebrow = document.getElementById('hero-eyebrow');
-    const actions = document.getElementById('hero-actions');
-    const panel = document.getElementById('hero-panel');
     const hero = document.getElementById('hero');
-    const content = document.getElementById('hero-content');
-    const marquee = document.querySelector<HTMLElement>('.hero-marquee');
-    const sideLabel = document.querySelector<HTMLElement>('.hero-side-label');
-    const diagonals = document.querySelectorAll<HTMLElement>('.hero-diagonal');
-    const magneticItems = document.querySelectorAll<HTMLElement>('.hero-primary, .hero-secondary');
+    if (!hero) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (!name || !title || !tagline || !eyebrow || !actions || !panel) return;
-
-    if (reduceMotion) {
-      gsap.set([name, eyebrow, title, tagline, actions, panel], { opacity: 1, y: 0 });
-      return;
+    // 粒子：首屏渲染完成、浏览器空闲时再加载，不阻塞内容
+    if (!reduceMotion) {
+      const idle = (window as any).requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 600));
+      idle(() => mountParticles('hero-particles', hero));
     }
 
-    const timeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    if (reduceMotion) return;
 
-    timeline
-      .from(name, {
-        y: 18,
-        opacity: 0,
-        duration: 0.55
-      })
-      .from(eyebrow, {
-        y: 18,
-        opacity: 0,
-        duration: 0.55
-      }, 0.12)
-      .from(title, {
-        y: 34,
-        opacity: 0,
-        duration: 0.85
-      }, 0.22)
-      .from(tagline, {
-        y: 22,
-        opacity: 0,
-        duration: 0.7
-      }, 0.42)
-      .from(actions, {
-        y: 20,
-        opacity: 0,
-        duration: 0.6
-      }, 0.58)
-      .from(panel, {
-        y: 28,
-        opacity: 0,
-        duration: 0.85
-      }, 0.35);
+    // 入场：标题逐行从遮罩中升起，其余元素依次淡入
+    const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+    tl.from('.hero-line > span', { yPercent: 110, duration: 1.3, stagger: 0.12 }, 0.1)
+      .from('.hero-kicker, .hero-copy, .hero-actions, .hero-metrics', { y: 24, opacity: 0, duration: 1, stagger: 0.1 }, 0.35)
+      .from('.hero-geo > *', { scale: 0.6, opacity: 0, duration: 1.6, stagger: 0.06, ease: 'elastic.out(1, 0.7)' }, 0.2);
 
-    if (hero && content) {
-      gsap.to(content, {
-        y: -34,
-        opacity: 0.78,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: hero,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true
+    // 数字滚动
+    document.querySelectorAll<HTMLElement>('.hero-metric-value').forEach((el) => {
+      const raw = el.dataset.count ?? '0';
+      const decimals = raw.includes('.') ? 1 : 0;
+      const pad = raw.startsWith('0') ? raw.length : 0;
+      const obj = { v: 0 };
+      gsap.to(obj, {
+        v: parseFloat(raw), duration: 1.6, delay: 0.6, ease: 'power3.out',
+        onUpdate: () => {
+          const s = obj.v.toFixed(decimals);
+          el.textContent = pad ? s.padStart(pad, '0') : s;
         }
       });
-    }
+    });
 
-    if (hero && marquee) {
-      gsap.to(marquee, {
-        x: -90,
-        y: -28,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: hero,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true
-        }
+    // 滚动视差
+    gsap.to('.hero-inner', { y: -60, opacity: 0.4, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.hero-geo', { y: 90, rotate: 8, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+
+    // 鼠标视差：几何构图分层跟随
+    const layers = Array.from(hero.querySelectorAll<HTMLElement>('.hero-geo > *')).map((el, i) => ({
+      x: gsap.quickTo(el, 'x', { duration: 1.2, ease: 'power3.out' }),
+      y: gsap.quickTo(el, 'y', { duration: 1.2, ease: 'power3.out' }),
+      depth: (i % 4 + 1) * 10,
+    }));
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      const rx = (e.clientX - r.left) / r.width - 0.5;
+      const ry = (e.clientY - r.top) / r.height - 0.5;
+      layers.forEach((l) => { l.x(rx * l.depth); l.y(ry * l.depth); });
+    });
+
+    // 磁吸按钮
+    hero.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((item) => {
+      const xTo = gsap.quickTo(item, 'x', { duration: 0.5, ease: 'elastic.out(1, 0.5)' });
+      const yTo = gsap.quickTo(item, 'y', { duration: 0.5, ease: 'elastic.out(1, 0.5)' });
+      item.addEventListener('pointermove', (e) => {
+        const r = item.getBoundingClientRect();
+        xTo((e.clientX - r.left - r.width / 2) * 0.25);
+        yTo((e.clientY - r.top - r.height / 2) * 0.35);
       });
-    }
-
-    if (hero && sideLabel) {
-      gsap.to(sideLabel, {
-        yPercent: -18,
-        opacity: 0.15,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: hero,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true
-        }
-      });
-    }
-
-    if (hero && marquee && window.matchMedia('(pointer: fine)').matches) {
-      const moveX = gsap.quickTo(marquee, 'x', { duration: 0.8, ease: 'power3.out' });
-      const moveY = gsap.quickTo(marquee, 'y', { duration: 0.8, ease: 'power3.out' });
-      const lineRotation = Array.from(diagonals).map((line) =>
-        gsap.quickTo(line, 'rotation', { duration: 0.9, ease: 'power3.out' })
-      );
-
-      hero.addEventListener('pointermove', (event) => {
-        const rect = hero.getBoundingClientRect();
-        const relX = (event.clientX - rect.left) / rect.width - 0.5;
-        const relY = (event.clientY - rect.top) / rect.height - 0.5;
-
-        moveX(-90 + relX * 34);
-        moveY(-28 + relY * 24);
-        lineRotation.forEach((rotate, index) => rotate(-18 + relX * (index === 0 ? 4 : -4)));
-      });
-
-      magneticItems.forEach((item) => {
-        const xTo = gsap.quickTo(item, 'x', { duration: 0.35, ease: 'power3.out' });
-        const yTo = gsap.quickTo(item, 'y', { duration: 0.35, ease: 'power3.out' });
-
-        item.addEventListener('pointermove', (event) => {
-          const rect = item.getBoundingClientRect();
-          xTo((event.clientX - rect.left - rect.width / 2) * 0.18);
-          yTo((event.clientY - rect.top - rect.height / 2) * 0.28);
-        });
-
-        item.addEventListener('pointerleave', () => {
-          xTo(0);
-          yTo(0);
-        });
-      });
-    }
+      item.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
+    });
   });
 </script>
 
 <style>
-  .hero-surface {
+  .hero {
+    position: relative;
+    display: flex;
+    min-height: 100svh;
+    align-items: center;
+    overflow: hidden;
     background:
-      radial-gradient(circle at 77% 27%, rgba(20, 184, 166, 0.18), transparent 28%),
-      radial-gradient(circle at 20% 78%, rgba(245, 158, 11, 0.13), transparent 30%),
-      linear-gradient(135deg, #11110f 0%, #171717 48%, #0d1720 100%);
+      radial-gradient(ellipse at 78% 40%, rgba(184, 67, 47, 0.22), transparent 45%),
+      radial-gradient(ellipse at 10% 90%, rgba(47, 143, 131, 0.14), transparent 40%),
+      #12100e;
+    color: #f5f1ea;
   }
 
-  .hero-grid {
-    animation: hero-drift 18s ease-in-out infinite alternate;
-  }
-
-  .hero-grid-lines {
+  .hero-particles {
     position: absolute;
-    inset: -20%;
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: linear-gradient(to bottom, transparent, black 16%, black 82%, transparent);
+    inset: 0;
+    z-index: 1;
   }
 
-  .hero-marquee {
+  /* 细颗粒噪点，增加纸感 */
+  .hero-grain {
     position: absolute;
-    right: -0.08em;
-    bottom: 4vh;
-    color: rgba(255, 255, 255, 0.035);
-    font-size: clamp(4.5rem, 14vw, 14rem);
-    font-weight: 800;
-    line-height: 0.85;
-    letter-spacing: 0;
-    white-space: nowrap;
+    inset: 0;
+    z-index: 2;
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    pointer-events: none;
   }
 
-  .hero-side-label {
+  .hero-geo {
+    position: absolute;
+    top: 50%;
+    right: max(-6rem, calc((100vw - 1200px) / 2 - 6rem));
+    z-index: 2;
+    width: min(46vw, 640px);
+    aspect-ratio: 1;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .hero-geo > * { position: absolute; }
+
+  .hero-orbit {
+    inset: 0;
+    border: 1px solid rgba(245, 241, 234, 0.14);
+    border-radius: 50%;
+  }
+
+  .hero-orbit span {
+    position: absolute;
+    top: 50%;
+    left: -5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #c9913d;
+    box-shadow: 0 0 18px #c9913d;
+  }
+
+  .hero-orbit-a { animation: hero-spin 36s linear infinite; }
+  .hero-orbit-b { inset: 16%; border-style: dashed; border-color: rgba(201, 145, 61, 0.3); animation: hero-spin 24s linear infinite reverse; }
+  .hero-orbit-b span { background: #2f8f83; box-shadow: 0 0 18px #2f8f83; }
+
+  .hero-sun {
+    inset: 32%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #e0674f, #b8432f 55%, #6e2318);
+    box-shadow: 0 0 120px rgba(184, 67, 47, 0.45);
+  }
+
+  .hero-diamond {
+    top: 12%;
+    left: 14%;
+    width: 13%;
+    aspect-ratio: 1;
+    border: 1px solid rgba(47, 143, 131, 0.7);
+    transform: rotate(45deg);
+  }
+
+  .hero-plus {
+    width: 1.4rem;
+    height: 1.4rem;
+    background:
+      linear-gradient(#c9913d, #c9913d) center / 100% 1px no-repeat,
+      linear-gradient(#c9913d, #c9913d) center / 1px 100% no-repeat;
+  }
+
+  .hero-plus-a { right: 10%; top: 18%; }
+  .hero-plus-b { left: 22%; bottom: 14%; }
+
+  .hero-bar {
+    right: 4%;
+    bottom: 22%;
+    width: 28%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(245, 241, 234, 0.6));
+  }
+
+  .hero-side {
     position: absolute;
     left: 1.5rem;
     top: 50%;
-    z-index: 5;
-    transform: translateY(-50%);
+    z-index: 3;
+    display: none;
+    align-items: center;
+    gap: 1rem;
+    color: rgba(245, 241, 234, 0.4);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
     writing-mode: vertical-rl;
-    gap: 1.5rem;
-    color: rgba(255, 255, 255, 0.4);
-    font-size: 0.68rem;
+    transform: translateY(-50%);
+  }
+
+  .hero-side-line { width: 1px; height: 4rem; background: currentColor; }
+
+  .hero-inner {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 8rem 1.5rem 7rem;
+  }
+
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: rgba(245, 241, 234, 0.75);
+    font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 0.24em;
   }
 
-  .hero-diagonal {
-    position: absolute;
-    width: 70vw;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(45, 212, 191, 0.45), transparent);
-    transform-origin: center;
-  }
+  .hero-kicker em { color: #c9913d; font-style: normal; }
 
-  .hero-diagonal-a {
-    top: 22%;
-    left: -10%;
-    transform: rotate(-18deg);
-  }
-
-  .hero-diagonal-b {
-    right: -12%;
-    bottom: 24%;
-    transform: rotate(-18deg);
-    background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.36), transparent);
-  }
-
-  .hero-brand-mark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2rem;
-    color: rgba(204, 251, 241, 0.9);
-    font-size: 0.82rem;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-  }
-
-  .hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2.15rem;
-    margin-top: 1.15rem;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.07);
-    padding: 0.45rem 0.85rem;
-    color: rgba(255, 255, 255, 0.68);
-    font-size: 0.72rem;
-    font-weight: 600;
-    backdrop-filter: blur(12px);
-  }
-
-  .hero-title-wrap {
-    position: relative;
-    width: min(100%, 58rem);
-    margin-top: 2.8rem;
-    padding: 2.2rem 0 0;
-  }
-
-  .hero-title-wrap::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: min(42rem, 78vw);
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
-    transform: translateX(-50%);
-    animation: hero-rule-reveal 1.2s ease 0.25s both;
-  }
-
-  .hero-index {
-    position: absolute;
-    left: 50%;
-    top: -0.48rem;
-    background: #11110f;
-    padding: 0 0.8rem;
-    color: rgba(255, 255, 255, 0.5);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    transform: translateX(-50%);
-    white-space: nowrap;
+  .hero-kicker-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2f8f83;
+    box-shadow: 0 0 0 0 rgba(47, 143, 131, 0.6);
+    animation: hero-pulse 2.4s ease-out infinite;
   }
 
   .hero-title {
-    margin: 0 auto;
-    max-width: 36rem;
-    color: #f8fafc;
-    font-size: clamp(2.05rem, 4vw, 3.8rem);
-    font-weight: 660;
-    line-height: 1.12;
-    letter-spacing: 0;
+    margin-top: 2rem;
+    font-size: clamp(3rem, 8.4vw, 7.6rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
   }
 
-  .hero-copy-block {
-    margin-top: 1.55rem;
-    max-width: 42rem;
-    color: rgba(255, 255, 255, 0.66);
+  .hero-line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+  .hero-line > span { display: inline-block; }
+
+  .hero-line-outline > span {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(245, 241, 234, 0.85);
+    background: linear-gradient(90deg, #e0674f, #c9913d) left / 0% 100% no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    transition: background-size 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-title:hover .hero-line-outline > span { background-size: 100% 100%; }
+
+  .hero-copy {
+    max-width: 32rem;
+    margin-top: 2rem;
+    color: rgba(245, 241, 234, 0.62);
     font-size: 1rem;
-    line-height: 1.9;
+    line-height: 1.95;
   }
 
-  .hero-primary,
-  .hero-secondary {
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.6rem; }
+
+  .hero-btn {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    min-height: 3rem;
+    gap: 0.6rem;
+    min-height: 3.1rem;
+    padding: 0 1.6rem;
     border-radius: 999px;
-    padding: 0.75rem 1.35rem;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     font-weight: 600;
     text-decoration: none;
-    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    transition: background 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
   }
 
-  .hero-primary {
-    background: #f8fafc;
-    color: #111827;
-  }
+  .hero-btn svg { width: 1.05rem; height: 1.05rem; transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .hero-btn:hover svg { transform: translateX(4px); }
 
-  .hero-secondary {
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    color: rgba(255, 255, 255, 0.82);
-  }
+  .hero-btn-primary { background: #b8432f; color: #fff; }
+  .hero-btn-primary:hover { background: #d0503a; box-shadow: 0 14px 40px rgba(184, 67, 47, 0.45); }
 
-  .hero-primary:hover,
-  .hero-secondary:hover {
-    transform: translateY(-2px);
-  }
+  .hero-btn-ghost { border: 1px solid rgba(245, 241, 234, 0.25); color: rgba(245, 241, 234, 0.9); }
+  .hero-btn-ghost:hover { border-color: #c9913d; color: #c9913d; }
 
-  .hero-primary:hover {
-    box-shadow: 0 12px 35px rgba(248, 250, 252, 0.14);
-  }
-
-  .hero-secondary:hover {
-    border-color: rgba(45, 212, 191, 0.58);
-    background: rgba(255, 255, 255, 0.06);
-  }
-
-  .hero-panel {
-    position: relative;
-    display: grid;
-    width: min(100%, 48rem);
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
-    margin-top: 4.25rem;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 999px;
-    background:
-      linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.045));
-    padding: 0.9rem;
-    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
-    backdrop-filter: blur(18px);
-    overflow: hidden;
-  }
-
-  .hero-panel::after {
-    content: '';
-    position: absolute;
-    inset: -40% auto -40% -30%;
-    width: 28%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
-    transform: skewX(-18deg);
-    animation: hero-sheen 5.5s ease-in-out 1.6s infinite;
-    pointer-events: none;
-  }
-
-  .hero-metric {
+  .hero-metrics {
     display: flex;
-    min-height: 5rem;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.35rem;
-    padding: 0.25rem 1rem;
-    transition: background 0.25s ease, transform 0.25s ease;
-  }
-
-  .hero-metric:hover {
-    background: rgba(255, 255, 255, 0.055);
-    transform: translateY(-1px);
-  }
-
-  .hero-metric + .hero-metric {
-    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    flex-wrap: wrap;
+    gap: 2.8rem;
+    margin-top: 4.5rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid rgba(245, 241, 234, 0.12);
+    max-width: 34rem;
   }
 
   .hero-metric-value {
-    color: #f8fafc;
-    font-size: 1.65rem;
+    font-size: 2.2rem;
     font-weight: 700;
     line-height: 1;
+    font-variant-numeric: tabular-nums;
   }
 
-  .hero-metric-label {
-    color: rgba(255, 255, 255, 0.62);
-    font-size: 0.78rem;
-    line-height: 1.45;
-  }
+  .hero-metric-label { margin-top: 0.5rem; color: rgba(245, 241, 234, 0.5); font-size: 0.76rem; }
 
   .hero-scroll {
-    display: inline-flex;
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    z-index: 4;
+    display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.4rem;
-    color: rgba(255, 255, 255, 0.48);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
+    gap: 0.6rem;
+    color: rgba(245, 241, 234, 0.45);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
     text-decoration: none;
-    text-transform: uppercase;
-    transition: color 0.2s ease;
+    transform: translateX(-50%);
   }
 
-  .hero-scroll:hover {
-    color: rgba(255, 255, 255, 0.86);
+  .hero-scroll-line { position: relative; width: 1px; height: 2.6rem; overflow: hidden; background: rgba(245, 241, 234, 0.15); }
+  .hero-scroll-line::after { content: ''; position: absolute; left: 0; top: -60%; width: 100%; height: 60%; background: #c9913d; animation: hero-drop 1.8s ease-in-out infinite; }
+
+  @keyframes hero-spin { to { transform: rotate(360deg); } }
+  @keyframes hero-drop { to { transform: translateY(270%); } }
+  @keyframes hero-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(47, 143, 131, 0.6); }
+    100% { box-shadow: 0 0 0 12px rgba(47, 143, 131, 0); }
   }
 
-  .hero-scroll-line {
-    position: relative;
-    width: 1px;
-    height: 2.35rem;
-    overflow: hidden;
-    background: rgba(255, 255, 255, 0.16);
-  }
-
-  .hero-scroll-line::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: -70%;
-    width: 100%;
-    height: 70%;
-    background: #2dd4bf;
-    animation: hero-scroll-line 1.8s ease-in-out infinite;
-  }
-
-  .hero-scroll-icon {
-    animation: hero-bounce 1.7s ease-in-out infinite;
-  }
-
-  @keyframes hero-drift {
-    from {
-      transform: translate3d(-10px, -6px, 0);
-    }
-    to {
-      transform: translate3d(10px, 8px, 0);
-    }
-  }
-
-  @keyframes hero-bounce {
-    0%, 100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(7px);
-    }
-  }
-
-  @keyframes hero-rule-reveal {
-    from {
-      opacity: 0;
-      transform: translateX(-50%) scaleX(0.2);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(-50%) scaleX(1);
-    }
-  }
-
-  @keyframes hero-sheen {
-    0%, 48% {
-      transform: translateX(0) skewX(-18deg);
-      opacity: 0;
-    }
-    58% {
-      opacity: 1;
-    }
-    72%, 100% {
-      transform: translateX(520%) skewX(-18deg);
-      opacity: 0;
-    }
-  }
-
-  @keyframes hero-scroll-line {
-    0% {
-      transform: translateY(0);
-    }
-    100% {
-      transform: translateY(250%);
-    }
+  @media (min-width: 1024px) {
+    .hero-side { display: flex; }
   }
 
   @media (max-width: 767px) {
-    .hero-title-wrap {
-      margin-top: 2.2rem;
-      padding-top: 1.8rem;
-    }
-
-    .hero-title {
-      font-size: clamp(1.9rem, 8vw, 2.55rem);
-      line-height: 1.14;
-    }
-
-    .hero-copy-block {
-      font-size: 0.95rem;
-    }
-
-    .hero-panel {
-      grid-template-columns: 1fr;
-      border-radius: 1.25rem;
-      margin-top: 3rem;
-    }
-
-    .hero-metric + .hero-metric {
-      border-left: 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .hero-metric-value {
-      font-size: 1.5rem;
-    }
+    .hero-geo { top: 16%; right: -30%; width: 90vw; opacity: 0.45; }
+    .hero-inner { padding: 7rem 1.25rem 6rem; }
+    .hero-metrics { gap: 1.6rem; margin-top: 3rem; }
+    .hero-metric-value { font-size: 1.7rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-grid,
-    .hero-scroll-icon,
-    .hero-scroll-line::after,
-    .hero-title-wrap::before,
-    .hero-panel::after {
-      animation: none;
-    }
+    .hero-orbit-a, .hero-orbit-b, .hero-kicker-dot, .hero-scroll-line::after { animation: none; }
   }
 </style>
